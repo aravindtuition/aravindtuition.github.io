@@ -232,7 +232,7 @@ export const App: React.FC = () => {
 
       <main id="top">
         {/* 1. HERO — ABOUT US */}
-        <section className="relative overflow-hidden py-16 sm:py-24 lg:py-28">
+        <section className="relative overflow-hidden py-14 sm:py-16 lg:py-20">
           <div className="pointer-events-none absolute -right-28 -top-24 h-80 w-80 rounded-full bg-[#8E7CF0]/18 blur-3xl" />
           <div className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-[#FCD574]/14 blur-3xl" />
 
@@ -289,7 +289,7 @@ export const App: React.FC = () => {
         </section>
 
         {/* 2. WHY CHOOSE US */}
-        <section id="about" className="scroll-mt-20 py-16 sm:py-20 lg:py-24 bg-[var(--md-surface)]/45">
+        <section id="about" className="scroll-mt-20 py-12 sm:py-14 lg:py-16 bg-[var(--md-surface)]/45">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--md-primary)]">
@@ -327,7 +327,7 @@ export const App: React.FC = () => {
         </section>
 
         {/* 3. PROGRAMS & SESSIONS */}
-        <section id="programs" className="scroll-mt-20 py-16 sm:py-20 lg:py-24">
+        <section id="programs" className="scroll-mt-20 py-12 sm:py-14 lg:py-16">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--md-primary)]">
@@ -428,7 +428,7 @@ export const App: React.FC = () => {
         </section>
 
         {/* 4. ABOUT THE APP + QR CODE TO DOWNLOAD */}
-        <section id="app" className="scroll-mt-20 py-16 sm:py-20 lg:py-24 bg-[var(--md-surface)]/45">
+        <section id="app" className="scroll-mt-20 py-12 sm:py-14 lg:py-16 bg-[var(--md-surface)]/45">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="m3-card overflow-hidden p-7 sm:p-10">
               <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
@@ -527,7 +527,7 @@ export const App: React.FC = () => {
         </section>
 
         {/* 5. HOW TO LOGIN (WITH APP SCREENSHOTS) */}
-        <section id="how-to-login" className="scroll-mt-20 py-16 sm:py-20 lg:py-24">
+        <section id="how-to-login" className="scroll-mt-20 py-12 sm:py-14 lg:py-16">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
               <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--md-primary)]">
@@ -548,7 +548,7 @@ export const App: React.FC = () => {
         </section>
 
         {/* 6. INTERACTIVE LIVE PREVIEW */}
-        <section id="live-preview" className="scroll-mt-20 py-16 sm:py-20 lg:py-24 bg-[var(--md-surface)]/45">
+        <section id="live-preview" className="scroll-mt-20 py-12 sm:py-14 lg:py-16 bg-[var(--md-surface)]/45">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
               <div className="lg:col-span-6">
@@ -630,7 +630,7 @@ export const App: React.FC = () => {
         </section>
 
         {/* 7. FAQ */}
-        <section id="faq" className="scroll-mt-20 py-16 sm:py-20 lg:py-24">
+        <section id="faq" className="scroll-mt-20 py-12 sm:py-14 lg:py-16">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <div className="text-center">
               <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--md-primary)]">
@@ -671,7 +671,7 @@ export const App: React.FC = () => {
         </section>
 
         {/* 8. CONTACT & LOCATION */}
-        <section id="contact" className="scroll-mt-20 py-16 sm:py-20 lg:py-24 bg-[var(--md-surface)]/45">
+        <section id="contact" className="scroll-mt-20 py-12 sm:py-14 lg:py-16 bg-[var(--md-surface)]/45">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--md-primary)]">
