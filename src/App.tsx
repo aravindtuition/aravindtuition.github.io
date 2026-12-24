@@ -624,52 +624,75 @@ export const App: React.FC = () => {
               </p>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12">
-              <div className="flex flex-col justify-center gap-4 lg:col-span-5">
+            <div className="mt-10 grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
+              <div className="m3-card flex flex-col justify-between p-7 sm:p-8 lg:col-span-5">
+                <div>
+                  <span className="m3-chip bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)]">
+                    <Mail className="h-3.5 w-3.5" />
+                    Direct Contact
+                  </span>
+                  <h3 className="mt-4 text-xl font-extrabold">Admissions &amp; Enquiries</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--md-on-surface-muted)]">
+                    Have questions about batches, timings, or joining {SITE.name}? Reach out anytime and we’ll be happy to help.
+                  </p>
+
+                  <div className="mt-6 space-y-3">
+                    {SITE.contactEmail ? (
+                      <a
+                        href={`mailto:${SITE.contactEmail}`}
+                        className="flex items-center gap-3.5 rounded-2xl border border-[var(--md-outline)] bg-[var(--md-surface-container)] p-3.5 transition hover:border-[var(--md-primary)]"
+                      >
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)]">
+                          <Mail className="h-4 w-4" />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--md-on-surface-muted)]">
+                            Email Us
+                          </p>
+                          <p className="truncate text-sm font-extrabold text-[var(--md-on-surface)]">
+                            {SITE.contactEmail}
+                          </p>
+                        </div>
+                        <ExternalLink className="h-4 w-4 shrink-0 text-[var(--md-on-surface-muted)]" />
+                      </a>
+                    ) : null}
+
+                    {SITE.contactPhone ? (
+                      <a
+                        href={`tel:${SITE.contactPhone}`}
+                        className="flex items-center gap-3.5 rounded-2xl border border-[var(--md-outline)] bg-[var(--md-surface-container)] p-3.5 transition hover:border-[var(--md-primary)]"
+                      >
+                        <div
+                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border"
+                          style={{
+                            backgroundColor: 'var(--md-sage-container)',
+                            color: 'var(--md-on-sage-container)',
+                            borderColor: 'var(--md-sage-border)',
+                          }}
+                        >
+                          <Phone className="h-4 w-4" />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--md-on-surface-muted)]">
+                            Call Us
+                          </p>
+                          <p className="truncate text-sm font-extrabold text-[var(--md-on-surface)]">
+                            {SITE.contactPhone}
+                          </p>
+                        </div>
+                        <ExternalLink className="h-4 w-4 shrink-0 text-[var(--md-on-surface-muted)]" />
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+
                 {SITE.contactEmail ? (
                   <a
                     href={`mailto:${SITE.contactEmail}`}
-                    className="m3-card m3-card-hover flex items-center gap-4 p-5"
+                    className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--md-primary)] px-5 py-3 text-sm font-bold text-[var(--md-on-primary)] shadow-md hover:opacity-95 active:scale-[0.98] transition"
                   >
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)]">
-                      <Mail className="h-5 w-5" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--md-on-surface-muted)]">
-                        Email Us
-                      </p>
-                      <p className="truncate text-sm font-extrabold text-[var(--md-on-surface)]">
-                        {SITE.contactEmail}
-                      </p>
-                    </div>
-                    <ExternalLink className="h-4 w-4 shrink-0 text-[var(--md-on-surface-muted)]" />
-                  </a>
-                ) : null}
-
-                {SITE.contactPhone ? (
-                  <a
-                    href={`tel:${SITE.contactPhone}`}
-                    className="m3-card m3-card-hover flex items-center gap-4 p-5"
-                  >
-                    <div
-                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border"
-                      style={{
-                        backgroundColor: 'var(--md-sage-container)',
-                        color: 'var(--md-on-sage-container)',
-                        borderColor: 'var(--md-sage-border)',
-                      }}
-                    >
-                      <Phone className="h-5 w-5" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--md-on-surface-muted)]">
-                        Call Us
-                      </p>
-                      <p className="truncate text-sm font-extrabold text-[var(--md-on-surface)]">
-                        {SITE.contactPhone}
-                      </p>
-                    </div>
-                    <ExternalLink className="h-4 w-4 shrink-0 text-[var(--md-on-surface-muted)]" />
+                    <Mail className="h-4 w-4" />
+                    Send Email
                   </a>
                 ) : null}
               </div>
