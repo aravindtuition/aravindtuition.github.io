@@ -6,11 +6,15 @@ import {
   CalendarClock,
   CheckCircle2,
   ChevronDown,
+  ExternalLink,
   FileLock2,
+  Mail,
   MapPin,
   Menu,
   Monitor,
   Moon,
+  Navigation,
+  Phone,
   Receipt,
   ShieldCheck,
   Smartphone,
@@ -536,54 +540,187 @@ export const App: React.FC = () => {
           </div>
         </section>
 
-        {/* CONTACT / ADMISSIONS CTA */}
+        {/* CONTACT / LOCATION & MAPS */}
         <section id="contact" className="py-14 sm:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="relative overflow-hidden rounded-[32px] border border-[var(--md-outline-variant)] bg-[var(--md-primary-container)] p-8 sm:p-12">
-              <div className="pointer-events-none absolute -right-16 -top-16 h-60 w-60 rounded-full bg-[#8E7CF0]/25 blur-3xl" />
-              <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-                <div className="max-w-2xl">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--md-on-primary-container)]">
-                    <MapPin className="h-4 w-4" />
-                    Admissions &amp; Enquiries
-                  </span>
-                  <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[var(--md-on-surface)] sm:text-3xl">
-                    Ready to join {SITE.name}?
-                  </h2>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--md-on-surface-variant)]">
-                    {SITE.locationText}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-3 shrink-0">
-                  {SITE.contactPhone ? (
-                    <a
-                      href={`tel:${SITE.contactPhone}`}
-                      className="inline-flex items-center justify-center rounded-full bg-[var(--md-primary)] px-6 py-3.5 text-sm font-bold text-[var(--md-on-primary)] shadow-md hover:opacity-95 transition"
-                    >
-                      Call Us
-                    </a>
-                  ) : null}
-                  {SITE.contactEmail ? (
-                    <a
-                      href={`mailto:${SITE.contactEmail}`}
-                      className="inline-flex items-center justify-center rounded-full border border-[var(--md-outline-variant)] bg-[var(--md-surface)] px-6 py-3.5 text-sm font-bold text-[var(--md-on-surface)]"
-                    >
-                      Email Us
-                    </a>
-                  ) : null}
-                  {!SITE.contactPhone && !SITE.contactEmail ? (
-                    <a
-                      href="#sessions"
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--md-primary)] px-6 py-3.5 text-sm font-bold text-[var(--md-on-primary)] shadow-md hover:opacity-95 transition"
-                    >
-                      View Session Timings
-                      <ArrowRight className="h-4 w-4" />
-                    </a>
-                  ) : null}
-                </div>
-              </div>
+            <div className="max-w-2xl">
+              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--md-primary)]">
+                Contact &amp; Visit Us
+              </p>
+              <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                Get in touch with {SITE.name}
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-[var(--md-on-surface-muted)]">
+                {SITE.locationText}
+              </p>
             </div>
+
+            {(() => {
+              const hasMapQuery = SITE.mapsQuery.trim().length > 0;
+              const navHref =
+                SITE.mapsUrl.trim() ||
+                (hasMapQuery
+                  ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.mapsQuery.trim())}`
+                  : '');
+              const embedSrc = hasMapQuery
+                ? `https://maps.google.com/maps?q=${encodeURIComponent(SITE.mapsQuery.trim())}&z=16&output=embed`
+                : '';
+
+              return (
+                <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12">
+                  {/* Left: Contact Cards */}
+                  <div className="flex flex-col gap-4 lg:col-span-5">
+                    {SITE.contactEmail ? (
+                      <a
+                        href={`mailto:${SITE.contactEmail}`}
+                        className="m3-card m3-card-hover flex items-center gap-4 p-5"
+                      >
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)]">
+                          <Mail className="h-5 w-5" />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--md-on-surface-muted)]">
+                            Email Us
+                          </p>
+                          <p className="truncate text-sm font-extrabold text-[var(--md-on-surface)]">
+                            {SITE.contactEmail}
+                          </p>
+                        </div>
+                        <ExternalLink className="h-4 w-4 shrink-0 text-[var(--md-on-surface-muted)]" />
+                      </a>
+                    ) : null}
+
+                    {SITE.contactPhone ? (
+                      <a
+                        href={`tel:${SITE.contactPhone}`}
+                        className="m3-card m3-card-hover flex items-center gap-4 p-5"
+                      >
+                        <div
+                          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border"
+                          style={{
+                            backgroundColor: 'var(--md-sage-container)',
+                            color: 'var(--md-on-sage-container)',
+                            borderColor: 'var(--md-sage-border)',
+                          }}
+                        >
+                          <Phone className="h-5 w-5" />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--md-on-surface-muted)]">
+                            Call Us
+                          </p>
+                          <p className="truncate text-sm font-extrabold text-[var(--md-on-surface)]">
+                            {SITE.contactPhone}
+                          </p>
+                        </div>
+                        <ExternalLink className="h-4 w-4 shrink-0 text-[var(--md-on-surface-muted)]" />
+                      </a>
+                    ) : null}
+
+                    <div className="m3-card flex flex-1 flex-col justify-between p-5">
+                      <div className="flex items-start gap-4">
+                        <div
+                          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border"
+                          style={{
+                            backgroundColor: 'var(--md-butter-container)',
+                            color: 'var(--md-on-butter-container)',
+                            borderColor: 'var(--md-butter-border)',
+                          }}
+                        >
+                          <MapPin className="h-5 w-5" />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--md-on-surface-muted)]">
+                            Center Location
+                          </p>
+                          <p className="mt-0.5 text-sm font-extrabold">{SITE.locationTitle}</p>
+                          <p className="mt-1 text-xs leading-relaxed text-[var(--md-on-surface-muted)]">
+                            {hasMapQuery
+                              ? SITE.mapsQuery
+                              : 'Share your Google Maps link or exact address to enable live map preview and one-tap navigation.'}
+                          </p>
+                        </div>
+                      </div>
+
+                      {navHref ? (
+                        <a
+                          href={navHref}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--md-primary)] px-5 py-3 text-xs font-bold text-[var(--md-on-primary)] shadow-md hover:opacity-95 active:scale-[0.98] transition"
+                        >
+                          <Navigation className="h-4 w-4" />
+                          Navigate in Google Maps
+                        </a>
+                      ) : (
+                        <a
+                          href={`mailto:${SITE.contactEmail}?subject=Location%20%26%20Admission%20Enquiry`}
+                          className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--md-primary)] px-5 py-3 text-xs font-bold text-[var(--md-on-primary)] shadow-md hover:opacity-95 active:scale-[0.98] transition"
+                        >
+                          <Mail className="h-4 w-4" />
+                          Send Email Enquiry
+                        </a>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Right: Live Google Maps Card */}
+                  <div className="m3-card relative overflow-hidden p-2 lg:col-span-7 min-h-[300px] sm:min-h-[340px]">
+                    {embedSrc ? (
+                      <div className="relative h-full w-full overflow-hidden rounded-[22px]">
+                        <iframe
+                          title={`${SITE.name} on Google Maps`}
+                          src={embedSrc}
+                          className="h-full min-h-[300px] w-full border-0"
+                          loading="lazy"
+                          referrerPolicy="no-referrer-when-downgrade"
+                          allowFullScreen
+                        />
+                        {navHref ? (
+                          <a
+                            href={navHref}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-[var(--md-primary)] px-4 py-2 text-xs font-bold text-[var(--md-on-primary)] shadow-lg hover:opacity-95 transition"
+                          >
+                            <Navigation className="h-3.5 w-3.5" />
+                            Open Directions
+                          </a>
+                        ) : null}
+                      </div>
+                    ) : (
+                      <div className="flex h-full min-h-[300px] flex-col items-center justify-center rounded-[22px] bg-[var(--md-surface-container)] p-6 text-center">
+                        <div
+                          className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border"
+                          style={{
+                            backgroundColor: 'var(--md-butter-container)',
+                            color: 'var(--md-on-butter-container)',
+                            borderColor: 'var(--md-butter-border)',
+                          }}
+                        >
+                          <MapPin className="h-6 w-6" />
+                        </div>
+                        <p className="text-sm font-extrabold">Google Maps Pin Ready</p>
+                        <p className="mt-1.5 max-w-sm text-xs leading-relaxed text-[var(--md-on-surface-muted)]">
+                          Send your exact Google Maps link, coordinates, or street address and the live interactive map + one-tap navigation will appear right here.
+                        </p>
+                        {navHref ? (
+                          <a
+                            href={navHref}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="mt-4 inline-flex items-center gap-2 rounded-full bg-[var(--md-primary)] px-5 py-2.5 text-xs font-bold text-[var(--md-on-primary)] shadow-md"
+                          >
+                            <Navigation className="h-4 w-4" />
+                            Open in Google Maps
+                          </a>
+                        ) : null}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })()}
           </div>
         </section>
       </main>
