@@ -8,7 +8,6 @@ import {
   ChevronDown,
   Download,
   ExternalLink,
-  FileLock2,
   Mail,
   MapPin,
   Menu,
@@ -63,9 +62,9 @@ const HIGHLIGHTS = [
     border: 'var(--md-outline-variant)',
   },
   {
-    icon: FileLock2,
-    title: 'Protected Study Notes',
-    desc: 'Time-limited, view-only PDFs with two-finger pinch zoom, watermarking, and screenshot protection inside the app.',
+    icon: BookOpen,
+    title: 'Organized Study Notes',
+    desc: 'Formula sheets, key takeaways, and exam revision PDFs delivered straight to your child’s class — always neat and easy to read.',
     bg: 'var(--md-blush-container)',
     fg: 'var(--md-on-blush-container)',
     border: 'var(--md-blush-border)',
@@ -89,7 +88,7 @@ const PROGRAMS = [
     tag: 'Guided Study',
     title: 'Curated Notes & Notices',
     desc: 'Revision sheets, formula PDFs, and important announcements delivered directly to the right class — never lost in chats.',
-    points: ['Class & batch targeting', 'Image poster notices', 'In-app expiry tracking'],
+    points: ['Class & batch targeting', 'Image poster notices', 'Easy pinch-to-zoom reading'],
   },
 ];
 
@@ -428,7 +427,7 @@ export const App: React.FC = () => {
                     Download the parent app
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-[var(--md-on-surface-muted)] sm:text-base">
-                    Everything about your child’s tuition — daily arrival banners, schedule changes, monthly attendance calendar, fee receipts, test results, and view-only study notes — inside one clean, lightweight Android app.
+                    Everything about your child’s tuition — daily arrival banners, schedule changes, monthly attendance calendar, fee receipts, test results, and organized study notes — inside one clean, lightweight Android app.
                   </p>
 
                   <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -436,7 +435,7 @@ export const App: React.FC = () => {
                       'Instant WhatsApp-style alert banners',
                       'One login for multiple siblings',
                       'Light, Dark & System themes',
-                      'Single-device privacy protection',
+                      'Private, verified family access',
                     ].map((pt) => (
                       <div
                         key={pt}

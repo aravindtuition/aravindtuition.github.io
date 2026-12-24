@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   Bell,
+  BookOpen,
   Calendar,
   CheckCircle2,
   ChevronLeft,
@@ -8,7 +9,6 @@ import {
   FileText,
   Home,
   KeyRound,
-  Lock,
   LogOut,
   Palette,
   Receipt,
@@ -173,7 +173,7 @@ export const PortalPreview: React.FC = () => {
                 >
                   <FileText className="h-4 w-4 mb-2 opacity-80" />
                   <p className="text-xs font-black">Study Notes</p>
-                  <p className="text-[10px] font-semibold opacity-75">View-Only PDFs</p>
+                  <p className="text-[10px] font-semibold opacity-75">Revision PDFs</p>
                 </button>
               </div>
             </div>
@@ -332,17 +332,17 @@ export const PortalPreview: React.FC = () => {
                   <span className="rounded-full bg-[#2E2A4A] px-2.5 py-0.5 text-[9.5px] font-bold text-[#A99BF9]">
                     Revision Notes
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#362F1D] px-2 py-0.5 text-[9.5px] font-bold text-[#FCD574]">
-                    <Lock className="h-2.5 w-2.5" /> View-Only
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#203122] px-2 py-0.5 text-[9.5px] font-bold text-[#8AC985]">
+                    <BookOpen className="h-2.5 w-2.5" /> Ready to Read
                   </span>
                 </div>
                 <p className="text-sm font-extrabold text-white">Chapter Formula Sheet</p>
                 <p className="text-[10.5px] leading-relaxed text-[#C4C6D6]">
-                  Opens directly inside the app with two-finger pinch zoom, student watermark, and screenshot blocking.
+                  Class notes and revision sheets open cleanly inside the app with smooth two-finger pinch zoom for easy reading.
                 </p>
                 <div className="flex items-center gap-1.5 rounded-xl bg-[#2A2B37] px-3 py-2 text-[10px] font-semibold text-[#8AC985]">
                   <Calendar className="h-3.5 w-3.5" />
-                  <span>Available until scheduled expiry date</span>
+                  <span>Shared directly with your child&apos;s class</span>
                 </div>
               </div>
             </div>
