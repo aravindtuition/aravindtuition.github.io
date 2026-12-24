@@ -7,7 +7,7 @@ export const SITE = {
   shortName: 'ATC',
   tagline: 'Structured coaching, real-time parent updates.',
   websiteUrl: 'https://aravindtuition.github.io',
-  adminDashboardUrl: 'https://aravindtuition.github.io/dashboard/',
+  adminDashboardUrl: 'https://aravindtuition.github.io/admin/',
   repoUrl: 'https://github.com/aravindtuition/aravindtuition.github.io',
 
   /** Optional public contact info — leave blank to hide a button until you want it public */

@@ -4,7 +4,7 @@ Official public-facing website for **Aravind Tuition Center**, designed with a c
 
 **Live Website:** [https://aravindtuition.github.io](https://aravindtuition.github.io)  
 **Repository:** [https://github.com/aravindtuition/aravindtuition.github.io](https://github.com/aravindtuition/aravindtuition.github.io)  
-**Companion Admin Dashboard:** [https://aravindtuition.github.io/dashboard/](https://aravindtuition.github.io/dashboard/)
+**Companion Admin Dashboard:** [https://aravindtuition.github.io/admin/](https://aravindtuition.github.io/admin/)
 
 ## Features
 - Material 3 tonal surfaces matching the **Obsidian / Graphite + Pastel Lavender, Sage, Butter & Blush** Dark palette and **Alabaster / Deep Violet** Light palette.
