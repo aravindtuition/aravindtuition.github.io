@@ -232,7 +232,7 @@ export const App: React.FC = () => {
 
       <main id="top">
         {/* 1. HERO — ABOUT US */}
-        <section className="relative overflow-hidden py-16 sm:py-24">
+        <section className="relative overflow-hidden py-16 sm:py-24 lg:py-28">
           <div className="pointer-events-none absolute -right-28 -top-24 h-80 w-80 rounded-full bg-[#8E7CF0]/18 blur-3xl" />
           <div className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-[#FCD574]/14 blur-3xl" />
 
@@ -288,8 +288,8 @@ export const App: React.FC = () => {
           </div>
         </section>
 
-        {/* 2. WHY WE ARE THE BEST */}
-        <section id="about" className="py-14 sm:py-20">
+        {/* 2. WHY CHOOSE US */}
+        <section id="about" className="scroll-mt-20 py-16 sm:py-20 lg:py-24 bg-[var(--md-surface)]/45">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--md-primary)]">
@@ -327,7 +327,7 @@ export const App: React.FC = () => {
         </section>
 
         {/* 3. PROGRAMS & SESSIONS */}
-        <section id="programs" className="py-14 sm:py-20">
+        <section id="programs" className="scroll-mt-20 py-16 sm:py-20 lg:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--md-primary)]">
@@ -428,7 +428,7 @@ export const App: React.FC = () => {
         </section>
 
         {/* 4. ABOUT THE APP + QR CODE TO DOWNLOAD */}
-        <section id="app" className="py-14 sm:py-20">
+        <section id="app" className="scroll-mt-20 py-16 sm:py-20 lg:py-24 bg-[var(--md-surface)]/45">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="m3-card overflow-hidden p-7 sm:p-10">
               <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
@@ -527,7 +527,7 @@ export const App: React.FC = () => {
         </section>
 
         {/* 5. HOW TO LOGIN (WITH APP SCREENSHOTS) */}
-        <section id="how-to-login" className="py-14 sm:py-20">
+        <section id="how-to-login" className="scroll-mt-20 py-16 sm:py-20 lg:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
               <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--md-primary)]">
@@ -544,33 +544,36 @@ export const App: React.FC = () => {
             <div className="mt-10">
               <LoginWalkthrough />
             </div>
+          </div>
+        </section>
 
-            {/* 6. INTERACTIVE APP PREVIEW — BELOW THE SCREENSHOTS */}
-            <div className="mt-20 pt-12 border-t border-[var(--md-outline)]">
-              <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-                <div className="lg:col-span-6">
-                  <div className="mb-7">
-                    <span
-                      className="m3-chip border"
-                      style={{
-                        backgroundColor: 'var(--md-sage-container)',
-                        color: 'var(--md-on-sage-container)',
-                        borderColor: 'var(--md-sage-border)',
-                      }}
-                    >
-                      <span className="h-2 w-2 animate-pulse rounded-full bg-current" />
-                      Interactive Live Preview
-                    </span>
-                    <h3 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                      Try the ATC Portal app right here
-                    </h3>
-                    <p className="mt-2 text-sm text-[var(--md-on-surface-muted)]">
-                      Tap the tabs, switch students, open the bell alerts, or try Light &amp; Dark mode live.
-                    </p>
-                  </div>
+        {/* 6. INTERACTIVE LIVE PREVIEW */}
+        <section id="live-preview" className="scroll-mt-20 py-16 sm:py-20 lg:py-24 bg-[var(--md-surface)]/45">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-6">
+                <div className="mb-7">
+                  <span
+                    className="m3-chip border"
+                    style={{
+                      backgroundColor: 'var(--md-sage-container)',
+                      color: 'var(--md-on-sage-container)',
+                      borderColor: 'var(--md-sage-border)',
+                    }}
+                  >
+                    <span className="h-2 w-2 animate-pulse rounded-full bg-current" />
+                    Interactive Live Preview
+                  </span>
+                  <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                    Try the app right here
+                  </h2>
+                  <p className="mt-2 max-w-md text-sm text-[var(--md-on-surface-muted)]">
+                    Tap the tabs, switch students, open the bell alerts, or try Light &amp; Dark mode live.
+                  </p>
+                </div>
 
-                  {/* Interactive feature pills synced with the phone tabs */}
-                  <div className="mb-6 flex flex-wrap gap-2">
+                {/* Interactive feature pills synced with the phone tabs */}
+                <div className="mb-6 flex flex-wrap gap-2">
                   {TAB_ITEMS.map((item) => {
                     const Icon = item.icon;
                     const active = previewTab === item.id;
@@ -597,9 +600,9 @@ export const App: React.FC = () => {
                     <Smartphone className="h-3.5 w-3.5" />
                     {activeFeature.badge}
                   </span>
-                  <h4 className="mt-3.5 text-xl font-extrabold tracking-tight sm:text-2xl">
+                  <h3 className="mt-3.5 text-xl font-extrabold tracking-tight sm:text-2xl">
                     {activeFeature.title}
-                  </h4>
+                  </h3>
                   <p className="mt-3 text-sm leading-relaxed text-[var(--md-on-surface-muted)] sm:text-base">
                     {activeFeature.desc}
                   </p>
@@ -622,13 +625,12 @@ export const App: React.FC = () => {
               <div className="lg:col-span-6">
                 <PortalPreview tab={previewTab} onTabChange={setPreviewTab} />
               </div>
-              </div>
             </div>
           </div>
         </section>
 
         {/* 7. FAQ */}
-        <section id="faq" className="py-14 sm:py-20">
+        <section id="faq" className="scroll-mt-20 py-16 sm:py-20 lg:py-24">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <div className="text-center">
               <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--md-primary)]">
@@ -669,7 +671,7 @@ export const App: React.FC = () => {
         </section>
 
         {/* 8. CONTACT & LOCATION */}
-        <section id="contact" className="py-14 sm:py-20">
+        <section id="contact" className="scroll-mt-20 py-16 sm:py-20 lg:py-24 bg-[var(--md-surface)]/45">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--md-primary)]">
