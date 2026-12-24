@@ -6,8 +6,11 @@ import {
   BookOpen,
   CheckCircle2,
   ChevronDown,
+  Code2,
   Download,
   ExternalLink,
+  FlaskConical,
+  Landmark,
   Mail,
   MapPin,
   Menu,
@@ -78,22 +81,44 @@ const HIGHLIGHTS = [
 
 const PROGRAMS = [
   {
-    tag: 'Daily Classes',
-    title: 'Strong Basics & Practice',
-    desc: 'Regular Morning and Evening classes focused on clear concepts, daily practice, and steady revision.',
-    points: ['Small, caring batches', 'Personal doubt clearing', 'Morning & Evening timings'],
+    icon: BookOpen,
+    tag: 'CBSE & State Board',
+    title: 'Classes 9th to 12th',
+    desc: 'Strong subject coaching for high school and higher secondary students across all main groups: Biology, Maths, and Commerce.',
+    points: ['All groups: Bio, Maths & Commerce', 'Clear concepts & daily practice', 'Regular unit & board exam prep'],
+    bg: 'var(--md-primary-container)',
+    fg: 'var(--md-on-primary-container)',
+    border: 'var(--md-outline-variant)',
   },
   {
-    tag: 'Regular Tests',
-    title: 'Unit & Model Exams',
-    desc: 'Frequent tests help students prepare with confidence, with marks shared quickly with parents.',
-    points: ['Marks sent to the app', 'Class average, high & low', 'Quick updates if corrected'],
+    icon: FlaskConical,
+    tag: 'Competitive Exams',
+    title: 'JEE & NEET Training',
+    desc: 'Focused exam training built around timed mock tests, careful review, and practical exam strategy.',
+    points: ['Regular mock tests & score review', 'Time management & exam strategy', 'Step-by-step problem solving'],
+    bg: 'var(--md-sage-container)',
+    fg: 'var(--md-on-sage-container)',
+    border: 'var(--md-sage-border)',
   },
   {
-    tag: 'Study Support',
-    title: 'Notes & Class Updates',
-    desc: 'Important notices, exam reminders, and revision sheets sent directly to the right class.',
-    points: ['Separate updates per class', 'Clear photo notices', 'Easy zoom-to-read PDFs'],
+    icon: Landmark,
+    tag: 'Job Preparation',
+    title: 'Government Job Exams',
+    desc: 'Structured preparation for all government exams across India with steady practice and exam guidance.',
+    points: ['All-India government exam prep', 'Aptitude, reasoning & GK practice', 'Mock tests & speed building'],
+    bg: 'var(--md-butter-container)',
+    fg: 'var(--md-on-butter-container)',
+    border: 'var(--md-butter-border)',
+  },
+  {
+    icon: Code2,
+    tag: 'Future Skills',
+    title: 'Coding & AI',
+    desc: 'Beginner-friendly classes teaching practical coding and core AI concepts for students and learners.',
+    points: ['Python programming basics', 'Fundamentals of AI', 'Hands-on logic & simple projects'],
+    bg: 'var(--md-blush-container)',
+    fg: 'var(--md-on-blush-container)',
+    border: 'var(--md-blush-border)',
   },
 ];
 
@@ -338,26 +363,48 @@ export const App: React.FC = () => {
               </h2>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">
-              {PROGRAMS.map((prog) => (
-                <div key={prog.title} className="m3-card m3-card-hover flex flex-col p-7">
-                  <span className="m3-chip w-fit bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)]">
-                    {prog.tag}
-                  </span>
-                  <h3 className="mt-4 text-xl font-extrabold">{prog.title}</h3>
-                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[var(--md-on-surface-muted)]">
-                    {prog.desc}
-                  </p>
-                  <ul className="mt-6 space-y-2 border-t border-[var(--md-outline)] pt-5">
-                    {prog.points.map((pt) => (
-                      <li key={pt} className="flex items-center gap-2 text-xs font-semibold">
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#8AC985]" />
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+            <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+              {PROGRAMS.map((prog) => {
+                const Icon = prog.icon;
+                return (
+                  <div key={prog.title} className="m3-card m3-card-hover flex flex-col p-7">
+                    <div className="flex items-center justify-between gap-3">
+                      <span
+                        className="m3-chip border"
+                        style={{
+                          backgroundColor: prog.bg,
+                          color: prog.fg,
+                          borderColor: prog.border,
+                        }}
+                      >
+                        {prog.tag}
+                      </span>
+                      <div
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border"
+                        style={{
+                          backgroundColor: prog.bg,
+                          color: prog.fg,
+                          borderColor: prog.border,
+                        }}
+                      >
+                        <Icon className="h-5 w-5" />
+                      </div>
+                    </div>
+                    <h3 className="mt-4 text-xl font-extrabold">{prog.title}</h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-[var(--md-on-surface-muted)]">
+                      {prog.desc}
+                    </p>
+                    <ul className="mt-5 space-y-2 border-t border-[var(--md-outline)] pt-4">
+                      {prog.points.map((pt) => (
+                        <li key={pt} className="flex items-center gap-2 text-xs font-semibold sm:text-sm">
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#8AC985]" />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
             </div>
 
             {/* Morning & Evening Sessions */}

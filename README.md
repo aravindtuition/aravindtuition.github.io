@@ -6,6 +6,7 @@ Official customer-facing public website for **Aravind Tuition Center**, designed
 **Repository:** [https://github.com/aravindtuition/aravindtuition.github.io](https://github.com/aravindtuition/aravindtuition.github.io)
 
 ## Features
+- **Courses Offered:** CBSE & State Board (Classes 9th–12th — Bio, Maths & Commerce), JEE & NEET training (mock tests & exam strategy), All-India Government Job Exams, and Coding & AI (Python & Fundamentals of AI).
 - Material 3 tonal surfaces matching the **Obsidian / Graphite + Pastel Lavender, Sage, Butter & Blush** Dark palette and **Alabaster / Deep Violet** Light palette.
 - Built-in **Light / Dark / System** theme switcher.
 - Interactive **ATC Portal** mobile app preview (Alerts, Marks, Fees, Notes tabs).
