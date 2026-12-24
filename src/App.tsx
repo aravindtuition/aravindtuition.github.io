@@ -539,7 +539,28 @@ export const App: React.FC = () => {
             </div>
 
             {/* 6. INTERACTIVE APP PREVIEW — BELOW THE SCREENSHOTS */}
-            <div className="mt-20 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="mt-20 pt-10 border-t border-[var(--md-outline)]">
+              <div className="mx-auto max-w-2xl text-center">
+                <span
+                  className="m3-chip border"
+                  style={{
+                    backgroundColor: 'var(--md-sage-container)',
+                    color: 'var(--md-on-sage-container)',
+                    borderColor: 'var(--md-sage-border)',
+                  }}
+                >
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-current" />
+                  Interactive Live Preview
+                </span>
+                <h3 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
+                  Try the ATC Portal app right here
+                </h3>
+                <p className="mt-2 text-sm text-[var(--md-on-surface-muted)]">
+                  Tap the bottom tabs, switch students, check the bell notifications, or test Light &amp; Dark mode inside the phone below.
+                </p>
+              </div>
+
+              <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
               <div className="lg:col-span-6">
                 {/* Interactive feature pills synced with the phone tabs */}
                 <div className="mb-6 flex flex-wrap gap-2">
@@ -593,6 +614,7 @@ export const App: React.FC = () => {
 
               <div className="lg:col-span-6">
                 <PortalPreview tab={previewTab} onTabChange={setPreviewTab} />
+              </div>
               </div>
             </div>
           </div>
