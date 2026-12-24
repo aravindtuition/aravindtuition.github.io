@@ -626,7 +626,7 @@ export const App: React.FC = () => {
             </div>
 
             <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12">
-              <div className="flex flex-col gap-4 lg:col-span-5">
+              <div className="flex flex-col justify-center gap-4 lg:col-span-5">
                 {SITE.contactEmail ? (
                   <a
                     href={`mailto:${SITE.contactEmail}`}
@@ -673,52 +673,6 @@ export const App: React.FC = () => {
                     <ExternalLink className="h-4 w-4 shrink-0 text-[var(--md-on-surface-muted)]" />
                   </a>
                 ) : null}
-
-                <div className="m3-card flex flex-1 flex-col justify-between p-5">
-                  <div className="flex items-start gap-4">
-                    <div
-                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border"
-                      style={{
-                        backgroundColor: 'var(--md-butter-container)',
-                        color: 'var(--md-on-butter-container)',
-                        borderColor: 'var(--md-butter-border)',
-                      }}
-                    >
-                      <MapPin className="h-5 w-5" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--md-on-surface-muted)]">
-                        Center Location
-                      </p>
-                      <p className="mt-0.5 text-sm font-extrabold">{SITE.locationTitle}</p>
-                      <p className="mt-1 text-xs leading-relaxed text-[var(--md-on-surface-muted)]">
-                        {hasMapQuery
-                          ? SITE.mapsQuery
-                          : 'Open during Morning & Evening coaching hours. Email us anytime for admissions and directions.'}
-                      </p>
-                    </div>
-                  </div>
-
-                  {navHref ? (
-                    <a
-                      href={navHref}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--md-primary)] px-5 py-3 text-xs font-bold text-[var(--md-on-primary)] shadow-md hover:opacity-95 active:scale-[0.98] transition"
-                    >
-                      <Navigation className="h-4 w-4" />
-                      Navigate in Google Maps
-                    </a>
-                  ) : (
-                    <a
-                      href={`mailto:${SITE.contactEmail}?subject=Admission%20%26%20Location%20Enquiry`}
-                      className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--md-primary)] px-5 py-3 text-xs font-bold text-[var(--md-on-primary)] shadow-md hover:opacity-95 active:scale-[0.98] transition"
-                    >
-                      <Mail className="h-4 w-4" />
-                      Email for Directions
-                    </a>
-                  )}
-                </div>
               </div>
 
               <div className="m3-card relative overflow-hidden p-2 lg:col-span-7 min-h-[300px] sm:min-h-[340px]">
