@@ -1,10 +1,9 @@
 # Aravind Tuition Center — Official Public Website
 
-Official public-facing website for **Aravind Tuition Center**, designed with a clean **Google Material 3** tonal aesthetic matching the **ATC Portal** mobile app and **ATC Admin Dashboard**.
+Official customer-facing public website for **Aravind Tuition Center**, designed with a clean **Google Material 3** tonal aesthetic matching the **ATC Portal** mobile app.
 
 **Live Website:** [https://aravindtuition.github.io](https://aravindtuition.github.io)  
-**Repository:** [https://github.com/aravindtuition/aravindtuition.github.io](https://github.com/aravindtuition/aravindtuition.github.io)  
-**Companion Admin Dashboard:** [https://aravindtuition.github.io/admin/](https://aravindtuition.github.io/admin/)
+**Repository:** [https://github.com/aravindtuition/aravindtuition.github.io](https://github.com/aravindtuition/aravindtuition.github.io)
 
 ## Features
 - Material 3 tonal surfaces matching the **Obsidian / Graphite + Pastel Lavender, Sage, Butter & Blush** Dark palette and **Alabaster / Deep Violet** Light palette.

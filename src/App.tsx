@@ -1,14 +1,12 @@
 import React, { useState } from 'react';
 import {
   ArrowRight,
-  ArrowUpRight,
   Bell,
   BookOpen,
   CalendarClock,
   CheckCircle2,
   ChevronDown,
   FileLock2,
-  LayoutDashboard,
   MapPin,
   Menu,
   Monitor,
@@ -167,13 +165,10 @@ export const App: React.FC = () => {
             </button>
 
             <a
-              href={SITE.adminDashboardUrl}
-              target="_blank"
-              rel="noreferrer"
+              href="#contact"
               className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[var(--md-primary-container)] px-4 py-2 text-xs font-bold text-[var(--md-on-primary-container)] hover:opacity-90 transition"
             >
-              <LayoutDashboard className="h-3.5 w-3.5" />
-              Admin Login
+              Enquire Now
             </a>
 
             <button
@@ -202,13 +197,11 @@ export const App: React.FC = () => {
                 </a>
               ))}
               <a
-                href={SITE.adminDashboardUrl}
-                target="_blank"
-                rel="noreferrer"
+                href="#contact"
+                onClick={() => setMobileMenu(false)}
                 className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--md-primary)] px-4 py-2.5 text-xs font-bold text-[var(--md-on-primary)]"
               >
-                <LayoutDashboard className="h-4 w-4" />
-                Open Admin Dashboard
+                Enquire Now
               </a>
             </div>
           </div>
@@ -448,7 +441,7 @@ export const App: React.FC = () => {
           </div>
         </section>
 
-        {/* ECOSYSTEM: PARENT APP & ADMIN DASHBOARD */}
+        {/* PARENT APP */}
         <section id="portal" className="py-14 sm:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
@@ -456,76 +449,47 @@ export const App: React.FC = () => {
                 Digital Companion
               </p>
               <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                One ecosystem for parents &amp; center management
+                Stay connected with the ATC Portal app
               </h2>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12">
-              <div className="m3-card flex flex-col justify-between p-7 sm:p-8 lg:col-span-7">
-                <div>
+            <div className="m3-card mt-10 p-7 sm:p-10">
+              <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
+                <div className="max-w-xl">
                   <span className="m3-chip bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)]">
                     <Smartphone className="h-3.5 w-3.5" />
-                    Mobile App
+                    Parent Mobile App
                   </span>
-                  <h3 className="mt-4 text-2xl font-extrabold">ATC Portal — Parent App</h3>
+                  <h3 className="mt-4 text-2xl font-extrabold">ATC Portal — For Parents &amp; Students</h3>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--md-on-surface-muted)]">
                     Designed for simplicity so every parent can check daily updates in one tap. Supports Light, Dark, and System themes along with secure single-device login.
                   </p>
-                  <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    {[
-                      [CalendarClock, 'Live schedule & change banners'],
-                      [Users, 'Multi-child single parent login'],
-                      [CheckCircle2, 'Monthly attendance calendar'],
-                      [Receipt, 'Fee reminders & paid receipts'],
-                      [Trophy, 'Test scores & class stats'],
-                      [ShieldCheck, 'Watermarked view-only notes'],
-                    ].map(([IconComp, label]) => {
-                      const I = IconComp as React.ComponentType<{ className?: string }>;
-                      return (
-                        <div
-                          key={label as string}
-                          className="flex items-center gap-2.5 rounded-2xl bg-[var(--md-surface-container)] px-3.5 py-2.5 text-xs font-semibold"
-                        >
-                          <I className="h-4 w-4 shrink-0 text-[var(--md-primary)]" />
-                          <span>{label as string}</span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-                <p className="mt-6 border-t border-[var(--md-outline)] pt-4 text-xs text-[var(--md-on-surface-muted)]">
-                  {SITE.portalAppNote}
-                </p>
-              </div>
-
-              <div className="m3-card flex flex-col justify-between p-7 sm:p-8 lg:col-span-5">
-                <div>
-                  <span
-                    className="m3-chip border"
-                    style={{
-                      backgroundColor: 'var(--md-sage-container)',
-                      color: 'var(--md-on-sage-container)',
-                      borderColor: 'var(--md-sage-border)',
-                    }}
-                  >
-                    <LayoutDashboard className="h-3.5 w-3.5" />
-                    Staff Web Console
-                  </span>
-                  <h3 className="mt-4 text-2xl font-extrabold">ATC Admin Dashboard</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--md-on-surface-muted)]">
-                    Authorized staff console for managing batches, attendance, fee ledgers, published tests, notices, study notes, and live analytics across desktop and mobile browsers.
+                  <p className="mt-4 text-xs font-medium text-[var(--md-on-surface-muted)]">
+                    {SITE.portalAppNote}
                   </p>
                 </div>
 
-                <a
-                  href={SITE.adminDashboardUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--md-primary)] px-6 py-3.5 text-sm font-bold text-[var(--md-on-primary)] shadow-md hover:opacity-95 active:scale-[0.98] transition"
-                >
-                  Open Admin Dashboard
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
+                <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2 lg:max-w-xl">
+                  {[
+                    [CalendarClock, 'Live schedule & change banners'],
+                    [Users, 'Multi-child single parent login'],
+                    [CheckCircle2, 'Monthly attendance calendar'],
+                    [Receipt, 'Fee reminders & paid receipts'],
+                    [Trophy, 'Test scores & class stats'],
+                    [ShieldCheck, 'Watermarked view-only notes'],
+                  ].map(([IconComp, label]) => {
+                    const I = IconComp as React.ComponentType<{ className?: string }>;
+                    return (
+                      <div
+                        key={label as string}
+                        className="flex items-center gap-2.5 rounded-2xl bg-[var(--md-surface-container)] px-3.5 py-3 text-xs font-semibold"
+                      >
+                        <I className="h-4 w-4 shrink-0 text-[var(--md-primary)]" />
+                        <span>{label as string}</span>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>
@@ -595,7 +559,7 @@ export const App: React.FC = () => {
                   {SITE.contactPhone ? (
                     <a
                       href={`tel:${SITE.contactPhone}`}
-                      className="inline-flex items-center justify-center rounded-full bg-[var(--md-primary)] px-6 py-3.5 text-sm font-bold text-[var(--md-on-primary)]"
+                      className="inline-flex items-center justify-center rounded-full bg-[var(--md-primary)] px-6 py-3.5 text-sm font-bold text-[var(--md-on-primary)] shadow-md hover:opacity-95 transition"
                     >
                       Call Us
                     </a>
@@ -608,15 +572,15 @@ export const App: React.FC = () => {
                       Email Us
                     </a>
                   ) : null}
-                  <a
-                    href={SITE.adminDashboardUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--md-primary)] px-6 py-3.5 text-sm font-bold text-[var(--md-on-primary)] shadow-md hover:opacity-95 transition"
-                  >
-                    Admin Dashboard
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
+                  {!SITE.contactPhone && !SITE.contactEmail ? (
+                    <a
+                      href="#sessions"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--md-primary)] px-6 py-3.5 text-sm font-bold text-[var(--md-on-primary)] shadow-md hover:opacity-95 transition"
+                    >
+                      View Session Timings
+                      <ArrowRight className="h-4 w-4" />
+                    </a>
+                  ) : null}
                 </div>
               </div>
             </div>
@@ -642,16 +606,10 @@ export const App: React.FC = () => {
           <div className="flex flex-wrap items-center gap-5 text-xs font-semibold text-[var(--md-on-surface-muted)]">
             <a href="#features" className="hover:text-[var(--md-on-surface)] transition">Why ATC</a>
             <a href="#programs" className="hover:text-[var(--md-on-surface)] transition">Programs</a>
+            <a href="#sessions" className="hover:text-[var(--md-on-surface)] transition">Sessions</a>
             <a href="#portal" className="hover:text-[var(--md-on-surface)] transition">Parent App</a>
             <a href="#faq" className="hover:text-[var(--md-on-surface)] transition">FAQ</a>
-            <a
-              href={SITE.adminDashboardUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="text-[var(--md-primary)] hover:underline"
-            >
-              Admin Dashboard
-            </a>
+            <a href="#contact" className="hover:text-[var(--md-on-surface)] transition">Contact</a>
           </div>
         </div>
       </footer>
