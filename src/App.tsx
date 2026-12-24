@@ -539,31 +539,31 @@ export const App: React.FC = () => {
             </div>
 
             {/* 6. INTERACTIVE APP PREVIEW — BELOW THE SCREENSHOTS */}
-            <div className="mt-20 pt-10 border-t border-[var(--md-outline)]">
-              <div className="mx-auto max-w-2xl text-center">
-                <span
-                  className="m3-chip border"
-                  style={{
-                    backgroundColor: 'var(--md-sage-container)',
-                    color: 'var(--md-on-sage-container)',
-                    borderColor: 'var(--md-sage-border)',
-                  }}
-                >
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-current" />
-                  Interactive Live Preview
-                </span>
-                <h3 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
-                  Try the ATC Portal app right here
-                </h3>
-                <p className="mt-2 text-sm text-[var(--md-on-surface-muted)]">
-                  Tap the bottom tabs, switch students, check the bell notifications, or test Light &amp; Dark mode inside the phone below.
-                </p>
-              </div>
+            <div className="mt-20 pt-12 border-t border-[var(--md-outline)]">
+              <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+                <div className="lg:col-span-6">
+                  <div className="mb-7">
+                    <span
+                      className="m3-chip border"
+                      style={{
+                        backgroundColor: 'var(--md-sage-container)',
+                        color: 'var(--md-on-sage-container)',
+                        borderColor: 'var(--md-sage-border)',
+                      }}
+                    >
+                      <span className="h-2 w-2 animate-pulse rounded-full bg-current" />
+                      Interactive Live Preview
+                    </span>
+                    <h3 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                      Try the ATC Portal app right here
+                    </h3>
+                    <p className="mt-2 text-sm text-[var(--md-on-surface-muted)]">
+                      Tap the tabs, switch students, check the bell notifications, or test Light &amp; Dark mode live.
+                    </p>
+                  </div>
 
-              <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-6">
-                {/* Interactive feature pills synced with the phone tabs */}
-                <div className="mb-6 flex flex-wrap gap-2">
+                  {/* Interactive feature pills synced with the phone tabs */}
+                  <div className="mb-6 flex flex-wrap gap-2">
                   {TAB_ITEMS.map((item) => {
                     const Icon = item.icon;
                     const active = previewTab === item.id;
@@ -590,9 +590,9 @@ export const App: React.FC = () => {
                     <Smartphone className="h-3.5 w-3.5" />
                     {activeFeature.badge}
                   </span>
-                  <h3 className="mt-4 text-2xl font-extrabold tracking-tight sm:text-3xl">
+                  <h4 className="mt-3.5 text-xl font-extrabold tracking-tight sm:text-2xl">
                     {activeFeature.title}
-                  </h3>
+                  </h4>
                   <p className="mt-3 text-sm leading-relaxed text-[var(--md-on-surface-muted)] sm:text-base">
                     {activeFeature.desc}
                   </p>
