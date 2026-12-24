@@ -150,45 +150,45 @@ export const App: React.FC = () => {
     <div className="min-h-screen bg-[var(--md-bg)] text-[var(--md-on-surface)] overflow-x-hidden">
       {/* Sticky Material 3 Top App Bar */}
       <header className="sticky top-0 z-40 border-b border-[var(--md-outline)]/80 bg-[var(--md-bg)]/85 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <a href="#top" className="flex items-center gap-2.5 shrink-0">
-            <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-[var(--md-outline)] bg-[var(--md-surface)] p-0.5 shadow-sm">
+        <div className="mx-auto flex h-16 sm:h-[74px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <a href="#top" className="flex items-center gap-3 shrink-0">
+            <div className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center overflow-hidden rounded-xl border border-[var(--md-outline-variant)] bg-[var(--md-surface)] p-0.5 shadow-sm">
               <img src="/logo.png" alt={SITE.name} className="h-full w-full scale-110 object-contain" />
             </div>
             <div className="leading-tight">
-              <p className="text-sm font-extrabold tracking-tight">{SITE.name}</p>
-              <p className="text-[10px] font-semibold text-[var(--md-on-surface-muted)]">
+              <p className="text-sm sm:text-base font-extrabold tracking-tight">{SITE.name}</p>
+              <p className="text-[10px] sm:text-[11px] font-semibold text-[var(--md-on-surface-muted)]">
                 Morning &amp; Evening Coaching
               </p>
             </div>
           </a>
 
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-1.5">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="rounded-full px-3.5 py-2 text-xs font-semibold text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container)] hover:text-[var(--md-on-surface)] transition"
+                className="rounded-full px-4 py-2 text-sm font-semibold text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container)] hover:text-[var(--md-on-surface)] transition"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={cycleTheme}
               title={`Theme: ${themeMode} (click to switch)`}
               aria-label={`Switch theme (current: ${themeMode})`}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--md-outline)] bg-[var(--md-surface)] text-[var(--md-on-surface-variant)] hover:border-[var(--md-primary)] hover:text-[var(--md-primary)] transition"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--md-outline)] bg-[var(--md-surface)] text-[var(--md-on-surface-variant)] hover:border-[var(--md-primary)] hover:text-[var(--md-primary)] transition"
             >
               <ThemeIcon className="h-4 w-4" />
             </button>
 
             <a
               href="#contact"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[var(--md-primary-container)] px-4 py-2 text-xs font-bold text-[var(--md-on-primary-container)] hover:opacity-90 transition"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[var(--md-primary-container)] px-5 py-2.5 text-sm font-bold text-[var(--md-on-primary-container)] hover:opacity-90 transition"
             >
               Enquire Now
             </a>
@@ -197,9 +197,9 @@ export const App: React.FC = () => {
               type="button"
               onClick={() => setMobileMenu((v) => !v)}
               aria-label="Toggle menu"
-              className="flex lg:hidden h-9 w-9 items-center justify-center rounded-full border border-[var(--md-outline)] bg-[var(--md-surface)] text-[var(--md-on-surface)]"
+              className="flex lg:hidden h-10 w-10 items-center justify-center rounded-full border border-[var(--md-outline)] bg-[var(--md-surface)] text-[var(--md-on-surface)]"
             >
-              {mobileMenu ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              {mobileMenu ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
@@ -237,26 +237,33 @@ export const App: React.FC = () => {
           <div className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-[#FCD574]/14 blur-3xl" />
 
           <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8 animate-fade-up">
-            <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center overflow-hidden rounded-3xl border border-[var(--md-outline)] bg-[var(--md-surface)] p-1 shadow-lg">
-              <img src="/logo.png" alt={SITE.name} className="h-full w-full scale-110 object-contain" />
+            {/* Highlighted Logo */}
+            <div className="relative mx-auto mb-6 w-fit">
+              <div className="pointer-events-none absolute -inset-3 rounded-[36px] bg-gradient-to-br from-[#8E7CF0]/35 via-[#38BDF8]/20 to-[#FCD574]/30 blur-xl" />
+              <div className="relative flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center overflow-hidden rounded-[28px] border border-[var(--md-outline-variant)] bg-[var(--md-surface)] p-2 shadow-2xl">
+                <img src="/logo.png" alt={SITE.name} className="h-full w-full scale-110 object-contain" />
+              </div>
             </div>
 
-            <span
-              className="m3-chip mb-5 border"
-              style={{
-                backgroundColor: 'var(--md-butter-container)',
-                color: 'var(--md-on-butter-container)',
-                borderColor: 'var(--md-butter-border)',
-              }}
-            >
-              <BookOpen className="h-3.5 w-3.5" />
-              About Aravind Tuition Center
-            </span>
-
-            <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-[56px] lg:leading-[1.08]">
-              Good teaching.{' '}
-              <span className="text-[var(--md-primary)]">Trusted by parents.</span>
+            {/* Brand Name as the Main Hero Headline */}
+            <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-[62px] lg:leading-[1.06]">
+              Aravind{' '}
+              <span className="text-[var(--md-primary)]">Tuition Center</span>
             </h1>
+
+            <div className="mt-5 flex justify-center">
+              <span
+                className="m3-chip border !px-4 !py-1.5 !text-xs sm:!text-sm"
+                style={{
+                  backgroundColor: 'var(--md-butter-container)',
+                  color: 'var(--md-on-butter-container)',
+                  borderColor: 'var(--md-butter-border)',
+                }}
+              >
+                <BookOpen className="h-4 w-4" />
+                Good teaching. Trusted by parents.
+              </span>
+            </div>
 
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--md-on-surface-variant)] sm:text-lg">
               We offer focused Morning and Evening classes with personal care and regular tests. Parents stay informed every day through our simple <strong className="text-[var(--md-on-surface)]">ATC Portal</strong> mobile app.
