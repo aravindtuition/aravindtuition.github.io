@@ -25,7 +25,7 @@ export const LoginWalkthrough: React.FC = () => {
           <div>
             <p className="text-sm font-extrabold">Enter Phone / Student ID &amp; PIN</p>
             <p className="text-[11px] text-[var(--md-on-surface-muted)]">
-              Use the details shared by the center
+              Use the login details given by us
             </p>
           </div>
         </div>
@@ -99,7 +99,7 @@ export const LoginWalkthrough: React.FC = () => {
           <div>
             <p className="text-sm font-extrabold">Create Your Password</p>
             <p className="text-[11px] text-[var(--md-on-surface-muted)]">
-              First-time setup locks your account safely
+              Set a simple password only for you
             </p>
           </div>
         </div>
@@ -162,7 +162,7 @@ export const LoginWalkthrough: React.FC = () => {
           <div>
             <p className="text-sm font-extrabold">Allow Notifications</p>
             <p className="text-[11px] text-[var(--md-on-surface-muted)]">
-              Get instant WhatsApp-style alert banners
+              Get instant updates on your phone
             </p>
           </div>
         </div>
@@ -214,7 +214,7 @@ export const LoginWalkthrough: React.FC = () => {
 
             <div className="flex items-center justify-center gap-1.5 text-[9.5px] font-semibold text-[#8AC985]">
               <CheckCircle2 className="h-3.5 w-3.5" />
-              <span>You&apos;re all set — stays logged in!</span>
+              <span>All set — stays logged in!</span>
             </div>
           </div>
 

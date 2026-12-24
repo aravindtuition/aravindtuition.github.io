@@ -5,7 +5,7 @@
 export const SITE = {
   name: 'Aravind Tuition Center',
   shortName: 'ATC',
-  tagline: 'Structured coaching, real-time parent updates.',
+  tagline: 'Good teaching. Clear updates for every parent.',
   websiteUrl: 'https://aravindtuition.github.io',
   repoUrl: 'https://github.com/aravindtuition/aravindtuition.github.io',
 
@@ -22,10 +22,10 @@ export const SITE = {
    * - mapsUrl:   Optional exact Google Maps share/directions link
    */
   locationTitle: 'Aravind Tuition Center',
-  locationText: 'Visit us during Morning or Evening session hours for admissions and enquiries.',
+  locationText: 'Visit us during Morning or Evening class hours for admissions and questions.',
   mapsQuery: '',
   mapsUrl: '',
 
   portalAppNote:
-    'Login credentials (Student ID / Phone & temporary 4-digit PIN) are issued directly by Aravind Tuition Center upon admission.',
+    'Your login ID and temporary PIN will be shared by Aravind Tuition Center when you join.',
 };

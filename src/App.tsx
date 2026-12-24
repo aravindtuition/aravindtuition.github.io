@@ -44,32 +44,32 @@ const NAV_LINKS = [
 const HIGHLIGHTS = [
   {
     icon: Bell,
-    title: 'Instant Arrival Alerts',
-    desc: 'Parents receive real-time popup notifications as soon as attendance is marked Present or Absent for each session.',
+    title: 'Instant Attendance Alerts',
+    desc: 'Get a message on your phone as soon as your child reaches class or is marked absent.',
     bg: 'var(--md-sage-container)',
     fg: 'var(--md-on-sage-container)',
     border: 'var(--md-sage-border)',
   },
   {
     icon: Receipt,
-    title: 'Clear Fee Receipts',
-    desc: 'Supports monthly and advance/yearly plans with instant receipt confirmations and timely due reminders.',
+    title: 'Simple Fee Receipts',
+    desc: 'Easy monthly and yearly fee tracking with instant payment receipts and gentle reminders.',
     bg: 'var(--md-butter-container)',
     fg: 'var(--md-on-butter-container)',
     border: 'var(--md-butter-border)',
   },
   {
     icon: Trophy,
-    title: 'Private Test Analytics',
-    desc: 'Every published test shares your child’s score alongside numeric Class Avg, High, and Low — never other students’ names.',
+    title: 'Private Test Results',
+    desc: 'See your child’s marks along with the class average, highest, and lowest scores — never other students’ names.',
     bg: 'var(--md-primary-container)',
     fg: 'var(--md-on-primary-container)',
     border: 'var(--md-outline-variant)',
   },
   {
     icon: BookOpen,
-    title: 'Organized Study Notes',
-    desc: 'Formula sheets, key takeaways, and exam revision PDFs delivered straight to your child’s class — always neat and easy to read.',
+    title: 'Neat Study Notes',
+    desc: 'Formula sheets and revision PDFs sent straight to your child’s class, ready to read anytime.',
     bg: 'var(--md-blush-container)',
     fg: 'var(--md-on-blush-container)',
     border: 'var(--md-blush-border)',
@@ -78,45 +78,45 @@ const HIGHLIGHTS = [
 
 const PROGRAMS = [
   {
-    tag: 'Daily Focus',
-    title: 'School Curriculum Mastery',
-    desc: 'Structured Morning and Evening classes built around concept clarity, step-by-step practice, and consistent revision.',
-    points: ['Small, focused batches', 'Dedicated doubt clearing', 'Morning & Evening flexibility'],
+    tag: 'Daily Classes',
+    title: 'Strong Basics & Practice',
+    desc: 'Regular Morning and Evening classes focused on clear concepts, daily practice, and steady revision.',
+    points: ['Small, caring batches', 'Personal doubt clearing', 'Morning & Evening timings'],
   },
   {
-    tag: 'Exam Ready',
-    title: 'Frequent Unit & Model Tests',
-    desc: 'Regular assessments keep students confident with fast grading, clear corrections, and instant parent score updates.',
-    points: ['Scores sent to ATC Portal', 'Class Avg / High / Low stats', 'Updated mark alerts'],
+    tag: 'Regular Tests',
+    title: 'Unit & Model Exams',
+    desc: 'Frequent tests help students prepare with confidence, with marks shared quickly with parents.',
+    points: ['Marks sent to the app', 'Class average, high & low', 'Quick updates if corrected'],
   },
   {
-    tag: 'Guided Study',
-    title: 'Curated Notes & Notices',
-    desc: 'Revision sheets, formula PDFs, and important announcements delivered directly to the right class — never lost in chats.',
-    points: ['Class & batch targeting', 'Image poster notices', 'Easy pinch-to-zoom reading'],
+    tag: 'Study Support',
+    title: 'Notes & Class Updates',
+    desc: 'Important notices, exam reminders, and revision sheets sent directly to the right class.',
+    points: ['Separate updates per class', 'Clear photo notices', 'Easy zoom-to-read PDFs'],
   },
 ];
 
 const FAQS = [
   {
-    q: 'How do parents get login access to the ATC Portal app?',
-    a: 'There is no public sign-up. Student IDs and initial 4-digit PINs are issued directly by Aravind Tuition Center upon admission, keeping student information private and verified.',
+    q: 'How do parents get login access to the app?',
+    a: 'We share your Student ID and a temporary 4-digit PIN when your child joins Aravind Tuition Center. There is no public sign-up, so your child’s details stay private.',
   },
   {
-    q: 'Can one parent track multiple children in the same app?',
-    a: 'Yes. Siblings registered under the same parent phone number are linked to a single parent login so you can switch smoothly between them for attendance, fees, marks, and notes.',
+    q: 'Can one parent view two or more children in the same app?',
+    a: 'Yes. If you have more than one child studying with us under the same phone number, you can view all of them from one single login.',
   },
   {
-    q: 'Do I have to log in every time I open the app?',
-    a: 'No. Once you sign in and create your password, the app keeps you signed in automatically across closes and restarts until you sign out.',
+    q: 'Do I need to log in every time I open the app?',
+    a: 'No. Once you sign in and set your own password, the app stays logged in until you choose Sign Out.',
   },
   {
-    q: 'Are other students’ marks visible to parents?',
-    a: 'No. Parents only see their own child’s score along with anonymous numeric class stats (Average, Highest, and Lowest).',
+    q: 'Can other parents see my child’s marks?',
+    a: 'No. Parents can only see their own child’s mark along with the class average, highest, and lowest numbers.',
   },
   {
-    q: 'What if I change my phone or forget my password?',
-    a: 'Just contact Aravind Tuition Center. We can reset your device lock or issue a fresh temporary PIN right away.',
+    q: 'What if I forget my password or change my phone?',
+    a: 'Please contact Aravind Tuition Center. We will quickly help you reset your password or link your new phone.',
   },
 ];
 
@@ -254,12 +254,12 @@ export const App: React.FC = () => {
             </span>
 
             <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-[56px] lg:leading-[1.08]">
-              Focused coaching.{' '}
+              Good teaching.{' '}
               <span className="text-[var(--md-primary)]">Trusted by parents.</span>
             </h1>
 
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--md-on-surface-variant)] sm:text-lg">
-              We combine dedicated Morning and Evening coaching batches with personal attention, frequent tests, and complete transparency — keeping every parent updated in real time through our companion <strong className="text-[var(--md-on-surface)]">ATC Portal</strong> mobile app.
+              We offer focused Morning and Evening classes with personal care and regular tests. Parents stay informed every day through our simple <strong className="text-[var(--md-on-surface)]">ATC Portal</strong> mobile app.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -267,7 +267,7 @@ export const App: React.FC = () => {
                 href="#about"
                 className="inline-flex items-center gap-2 rounded-full bg-[var(--md-primary)] px-6 py-3.5 text-sm font-bold text-[var(--md-on-primary)] shadow-md hover:opacity-95 active:scale-[0.98] transition"
               >
-                Why We Are Different
+                Why Choose Us
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
@@ -275,7 +275,7 @@ export const App: React.FC = () => {
                 className="inline-flex items-center gap-2 rounded-full border border-[var(--md-outline-variant)] bg-[var(--md-surface)] px-6 py-3.5 text-sm font-bold text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container)] transition"
               >
                 <Smartphone className="h-4 w-4 text-[var(--md-primary)]" />
-                Get Parent App
+                Get the App
               </a>
             </div>
           </div>
@@ -286,10 +286,10 @@ export const App: React.FC = () => {
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--md-primary)]">
-                Why We Are the Best
+                Why Choose Us
               </p>
               <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                Personal care meets modern parent transparency
+                Care for students. Peace of mind for parents.
               </h2>
             </div>
 
@@ -327,7 +327,7 @@ export const App: React.FC = () => {
                 What We Offer
               </p>
               <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                Built for steady understanding and strong results
+                Simple, steady learning every day
               </h2>
             </div>
 
@@ -382,7 +382,7 @@ export const App: React.FC = () => {
                   </div>
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-[var(--md-on-surface-variant)]">
-                  Start the day with fresh focus before school hours, with instant morning arrival notifications and advance schedule updates.
+                  Fresh morning classes before school hours, with instant arrival alerts and timely schedule updates.
                 </p>
               </div>
 
@@ -413,7 +413,7 @@ export const App: React.FC = () => {
                   </div>
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-[var(--md-on-surface-variant)]">
-                  Structured after-school coaching for homework support, revision, and unit tests — with real-time parent updates.
+                  Guided after-school classes for homework help, revision, and unit tests — with live updates for parents.
                 </p>
               </div>
             </div>
@@ -434,15 +434,15 @@ export const App: React.FC = () => {
                     Download the parent app
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-[var(--md-on-surface-muted)] sm:text-base">
-                    Everything about your child’s tuition — daily arrival banners, schedule changes, monthly attendance calendar, fee receipts, test results, and organized study notes — inside one clean, lightweight Android app.
+                    Check daily attendance, class timing changes, fee receipts, test marks, and study notes — all in one easy-to-use Android app made for parents.
                   </p>
 
                   <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                     {[
-                      'Instant WhatsApp-style alert banners',
-                      'One login for multiple siblings',
-                      'Light, Dark & System themes',
-                      'Private, verified family access',
+                      'Instant popup alerts on your phone',
+                      'One login for all your children',
+                      'Light, Dark & Auto themes',
+                      'Private and safe family account',
                     ].map((pt) => (
                       <div
                         key={pt}
@@ -501,7 +501,7 @@ export const App: React.FC = () => {
                           <QrCode className="h-16 w-16 text-[#5E4ED8]" />
                           <p className="mt-2 text-[11px] font-extrabold">QR Coming Soon</p>
                           <p className="mt-0.5 text-[9.5px] font-medium text-[#66697B]">
-                            Ask the center for the direct APK
+                            Ask us for the app link
                           </p>
                         </div>
                       )}
@@ -509,8 +509,8 @@ export const App: React.FC = () => {
                     <p className="mt-4 text-sm font-extrabold">Scan to Download</p>
                     <p className="mt-1 text-xs text-[var(--md-on-surface-muted)]">
                       {hasAppLink
-                        ? 'Open your phone camera and scan to install ATC Portal.'
-                        : 'Direct download QR will activate here once published.'}
+                        ? 'Scan with your phone camera to install ATC Portal.'
+                        : 'The download QR code will appear here soon.'}
                     </p>
                   </div>
                 </div>
@@ -558,7 +558,7 @@ export const App: React.FC = () => {
                       Try the ATC Portal app right here
                     </h3>
                     <p className="mt-2 text-sm text-[var(--md-on-surface-muted)]">
-                      Tap the tabs, switch students, check the bell notifications, or test Light &amp; Dark mode live.
+                      Tap the tabs, switch students, open the bell alerts, or try Light &amp; Dark mode live.
                     </p>
                   </div>
 
@@ -608,7 +608,7 @@ export const App: React.FC = () => {
                 </div>
 
                 <p className="mt-6 text-[11px] font-medium text-[var(--md-on-surface-muted)]">
-                  Tap any pill above or any bottom tab inside the phone to explore — sample preview data shown.
+                  Tap any button above or any tab inside the phone to explore. Sample data is shown for preview.
                 </p>
               </div>
 
@@ -683,9 +683,9 @@ export const App: React.FC = () => {
                     <Mail className="h-3.5 w-3.5" />
                     Direct Contact
                   </span>
-                  <h3 className="mt-4 text-xl font-extrabold">Admissions &amp; Enquiries</h3>
+                  <h3 className="mt-4 text-xl font-extrabold">Admissions &amp; Questions</h3>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--md-on-surface-muted)]">
-                    Have questions about batches, timings, or joining {SITE.name}? Reach out anytime and we’ll be happy to help.
+                    Want to know about batches, timings, or fees? Write to us anytime and we will gladly help.
                   </p>
 
                   <div className="mt-6 space-y-3">
@@ -786,7 +786,7 @@ export const App: React.FC = () => {
                     </div>
                     <p className="text-sm font-extrabold">{SITE.name}</p>
                     <p className="mt-1.5 max-w-sm text-xs leading-relaxed text-[var(--md-on-surface-muted)]">
-                      Visit us during Morning or Evening coaching sessions. Reach out via email for admissions and directions.
+                      Visit us during Morning or Evening class hours, or send us an email for directions.
                     </p>
                   </div>
                 )}

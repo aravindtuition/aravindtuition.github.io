@@ -49,62 +49,62 @@ export const TAB_DESCRIPTIONS: Record<
   }
 > = {
   home: {
-    badge: 'Home Dashboard',
-    title: 'Everything at a glance',
-    desc: 'Open the app to see today’s Morning and Evening timings, any schedule changes, and one-tap shortcuts to attendance, payments, marks, and notes.',
+    badge: 'Home Screen',
+    title: 'Everything in one place',
+    desc: 'See today’s Morning and Evening class timings, any timing updates, and quick buttons for attendance, payments, marks, and notes.',
     points: [
-      'Live On Time, Rescheduled & Cancelled banners',
-      'Instant switching between enrolled siblings',
-      'One-tap access to every parent feature',
+      'Shows if class is On Time, Changed, or Cancelled',
+      'Switch easily between your children',
+      'Quick access to every feature',
     ],
   },
   attendance: {
-    badge: 'Attendance Tracking',
-    title: 'Daily check-in & monthly calendar',
-    desc: 'Know the moment your child reaches class or misses a session, with a clean color-coded calendar for the full month.',
+    badge: 'Attendance',
+    title: 'Daily alerts & monthly calendar',
+    desc: 'Know right away when your child reaches class or is absent, and view the full month on a simple color calendar.',
     points: [
-      'Instant Present / Absent popup notification',
-      'Today’s status for every child in one card',
-      'Clear monthly summary of Present & Absent days',
+      'Instant Present or Absent alert on your phone',
+      'Today’s status for all your children together',
+      'Total Present & Absent count each month',
     ],
   },
   payments: {
-    badge: 'Fee Transparency',
-    title: 'Clear dues & instant receipts',
-    desc: 'Never miss a fee due date or lose track of a payment. View pending fees, advance/yearly coverage, and confirmed receipts right inside the app.',
+    badge: 'Fee Payments',
+    title: 'Clear dues & quick receipts',
+    desc: 'Check pending fees, advance payments, and paid receipts easily — with gentle reminders before the due date.',
     points: [
-      'Instant receipt alert once payment is logged',
-      'Supports monthly & yearly/advance fee plans',
-      'Last 6 months of paid receipts always visible',
+      'Instant receipt message once payment is noted',
+      'Works for both monthly & yearly plans',
+      'View the last 6 months of paid receipts',
     ],
   },
   marks: {
-    badge: 'Test Results',
-    title: 'Private scores & class progress',
-    desc: 'Track how your child is performing in every unit and model test with quick comparison against class averages — without exposing anyone else’s details.',
+    badge: 'Test Marks',
+    title: 'Your child’s score & class progress',
+    desc: 'Check test marks quickly and compare with the class average, highest, and lowest scores — safely and privately.',
     points: [
-      'Published scores pushed right to your phone',
-      'Shows only Class Avg, High & Low numbers',
-      'Instant alert if any mark is corrected or updated',
+      'Marks sent directly to your phone',
+      'Class Average, High & Low numbers only',
+      'Instant update if any mark is changed',
     ],
   },
   notes: {
-    badge: 'Study Materials',
-    title: 'Organized notes & revision sheets',
-    desc: 'Formula sheets, key takeaways, and exam prep PDFs shared straight to your child’s class so nothing gets lost in busy chat groups.',
+    badge: 'Study Notes',
+    title: 'Neat notes & revision sheets',
+    desc: 'Formula sheets and revision PDFs shared directly with your child’s class, so they are always easy to find before exams.',
     points: [
-      'Delivered directly to the right class or batch',
-      'Smooth two-finger pinch zoom for easy reading',
-      'Clean, clutter-free library ready before exams',
+      'Sent straight to the right class',
+      'Smooth two-finger zoom for easy reading',
+      'Clean and simple to browse anytime',
     ],
   },
   settings: {
-    badge: 'Simple Controls',
-    title: 'Clean, fuss-free parent settings',
-    desc: 'No confusing menus — just pick your preferred theme (try tapping Light, Dark, or System right inside the phone!), update your password anytime, and stay comfortably signed in.',
+    badge: 'Settings',
+    title: 'Simple & easy controls',
+    desc: 'No confusing options — switch between Light, Dark, or Auto theme (try it inside the phone!), change your password, or sign out anytime.',
     points: [
-      'Live Light, Dark & System automatic appearance',
-      'Change your password securely anytime',
+      'Try Light, Dark & Auto mode live',
+      'Change your password anytime',
       'Stays logged in until you tap Sign Out',
     ],
   },
@@ -665,7 +665,7 @@ export const PortalPreview: React.FC<{
                   Recent Tests (Last 30 Days)
                 </p>
                 <p className="mt-1 text-[10px] leading-relaxed" style={{ color: p.muted }}>
-                  Privacy-first: shows only your child&apos;s mark plus numeric class stats — never other students&apos; names or scores.
+                  Shows only your child&apos;s mark plus the class average, high, and low numbers.
                 </p>
               </div>
             </div>
