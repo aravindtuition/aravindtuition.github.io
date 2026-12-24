@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
+import { QRCodeSVG } from 'qrcode.react';
 import {
   ArrowRight,
   Bell,
   BookOpen,
-  CalendarClock,
   CheckCircle2,
   ChevronDown,
+  Download,
   ExternalLink,
   FileLock2,
   Mail,
@@ -15,23 +16,23 @@ import {
   Moon,
   Navigation,
   Phone,
+  QrCode,
   Receipt,
-  ShieldCheck,
   Smartphone,
   Sun,
   Trophy,
-  Users,
   X,
 } from 'lucide-react';
 import { SITE } from './config/site';
 import { ThemeMode, useTheme } from './context/ThemeContext';
+import { LoginWalkthrough } from './components/LoginWalkthrough';
 import { PortalPreview } from './components/PortalPreview';
 
 const NAV_LINKS = [
-  { href: '#features', label: 'Why ATC' },
+  { href: '#about', label: 'Why Us' },
   { href: '#programs', label: 'Programs' },
-  { href: '#sessions', label: 'Sessions' },
-  { href: '#portal', label: 'Parent App' },
+  { href: '#app', label: 'Download App' },
+  { href: '#how-to-login', label: 'How to Login' },
   { href: '#faq', label: 'FAQ' },
   { href: '#contact', label: 'Contact' },
 ];
@@ -40,7 +41,7 @@ const HIGHLIGHTS = [
   {
     icon: Bell,
     title: 'Instant Arrival Alerts',
-    desc: 'Parents receive real-time push notifications as soon as attendance is marked Present or Absent for each session.',
+    desc: 'Parents receive real-time popup notifications as soon as attendance is marked Present or Absent for each session.',
     bg: 'var(--md-sage-container)',
     fg: 'var(--md-on-sage-container)',
     border: 'var(--md-sage-border)',
@@ -48,7 +49,7 @@ const HIGHLIGHTS = [
   {
     icon: Receipt,
     title: 'Clear Fee Receipts',
-    desc: 'Supports monthly and advance/yearly plans with instant digital receipt confirmations and timely due reminders.',
+    desc: 'Supports monthly and advance/yearly plans with instant receipt confirmations and timely due reminders.',
     bg: 'var(--md-butter-container)',
     fg: 'var(--md-on-butter-container)',
     border: 'var(--md-butter-border)',
@@ -64,7 +65,7 @@ const HIGHLIGHTS = [
   {
     icon: FileLock2,
     title: 'Protected Study Notes',
-    desc: 'Time-limited, view-only PDFs with smooth pinch-to-zoom, watermarking, and screenshot protection inside the app.',
+    desc: 'Time-limited, view-only PDFs with two-finger pinch zoom, watermarking, and screenshot protection inside the app.',
     bg: 'var(--md-blush-container)',
     fg: 'var(--md-on-blush-container)',
     border: 'var(--md-blush-border)',
@@ -73,21 +74,21 @@ const HIGHLIGHTS = [
 
 const PROGRAMS = [
   {
-    tag: 'Regular Coaching',
+    tag: 'Daily Focus',
     title: 'School Curriculum Mastery',
-    desc: 'Structured daily classes built around concept clarity, step-by-step problem solving, and consistent revision across core subjects.',
-    points: ['Daily guided practice', 'Focused doubt clearing', 'Organized batch groups'],
+    desc: 'Structured Morning and Evening classes built around concept clarity, step-by-step practice, and consistent revision.',
+    points: ['Small, focused batches', 'Dedicated doubt clearing', 'Morning & Evening flexibility'],
   },
   {
-    tag: 'Assessment Track',
+    tag: 'Exam Ready',
     title: 'Frequent Unit & Model Tests',
-    desc: 'Scheduled tests keep students exam-ready with quick grading, clear corrections, and transparent performance updates for parents.',
-    points: ['Score published to app', 'Section Avg / High / Low', 'Updated mark alerts'],
+    desc: 'Regular assessments keep students confident with fast grading, clear corrections, and instant parent score updates.',
+    points: ['Scores sent to ATC Portal', 'Class Avg / High / Low stats', 'Updated mark alerts'],
   },
   {
-    tag: 'Resources',
-    title: 'Curated Notes & Announcements',
-    desc: 'Key formulas, revision handouts, and important center notices delivered directly to the right class or batch — never lost in chat feeds.',
+    tag: 'Guided Study',
+    title: 'Curated Notes & Notices',
+    desc: 'Revision sheets, formula PDFs, and important announcements delivered directly to the right class — never lost in chats.',
     points: ['Class & batch targeting', 'Image poster notices', 'In-app expiry tracking'],
   },
 ];
@@ -95,23 +96,23 @@ const PROGRAMS = [
 const FAQS = [
   {
     q: 'How do parents get login access to the ATC Portal app?',
-    a: 'There is no public sign-up. Student IDs and initial login PINs are issued directly by Aravind Tuition Center when a student joins, ensuring only verified families can access records.',
+    a: 'There is no public sign-up. Student IDs and initial 4-digit PINs are issued directly by Aravind Tuition Center upon admission, keeping student information private and verified.',
   },
   {
     q: 'Can one parent track multiple children in the same app?',
-    a: 'Yes. Siblings registered under the same parent phone number are automatically linked to a single parent login, with easy switching for attendance, fees, test scores, and notes.',
+    a: 'Yes. Siblings registered under the same parent phone number are linked to a single parent login so you can switch smoothly between them for attendance, fees, marks, and notes.',
   },
   {
-    q: 'How do instant schedule changes and cancellations reach parents?',
-    a: 'Whenever a Morning or Evening batch timing is adjusted or cancelled for Today or Tomorrow, affected parents receive a high-priority push notification and a highlighted banner on their Home screen.',
+    q: 'Do I have to log in every time I open the app?',
+    a: 'No. Once you sign in and create your password, the app keeps you signed in automatically across closes and restarts until you sign out.',
   },
   {
     q: 'Are other students’ marks visible to parents?',
-    a: 'No. Parents only ever see their own child’s mark along with anonymous class summary statistics (Average, Highest, and Lowest).',
+    a: 'No. Parents only see their own child’s score along with anonymous numeric class stats (Average, Highest, and Lowest).',
   },
   {
-    q: 'What if a parent changes their phone or forgets their password?',
-    a: 'Contact Aravind Tuition Center directly. The center can safely reset your device lock or issue a new temporary PIN in seconds.',
+    q: 'What if I change my phone or forget my password?',
+    a: 'Just contact Aravind Tuition Center. We can reset your device lock or issue a fresh temporary PIN right away.',
   },
 ];
 
@@ -127,6 +128,17 @@ export const App: React.FC = () => {
   };
 
   const ThemeIcon = themeMode === 'light' ? Sun : themeMode === 'dark' ? Moon : Monitor;
+
+  const hasAppLink = SITE.appDownloadUrl.trim().length > 0;
+  const hasMapQuery = SITE.mapsQuery.trim().length > 0;
+  const navHref =
+    SITE.mapsUrl.trim() ||
+    (hasMapQuery
+      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.mapsQuery.trim())}`
+      : '');
+  const embedSrc = hasMapQuery
+    ? `https://maps.google.com/maps?q=${encodeURIComponent(SITE.mapsQuery.trim())}&z=16&output=embed`
+    : '';
 
   return (
     <div className="min-h-screen bg-[var(--md-bg)] text-[var(--md-on-surface)] overflow-x-hidden">
@@ -203,7 +215,7 @@ export const App: React.FC = () => {
               <a
                 href="#contact"
                 onClick={() => setMobileMenu(false)}
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--md-primary)] px-4 py-2.5 text-xs font-bold text-[var(--md-on-primary)]"
+                className="mt-2 inline-flex items-center justify-center rounded-full bg-[var(--md-primary)] px-4 py-2.5 text-xs font-bold text-[var(--md-on-primary)]"
               >
                 Enquire Now
               </a>
@@ -213,84 +225,65 @@ export const App: React.FC = () => {
       </header>
 
       <main id="top">
-        {/* HERO SECTION */}
-        <section className="relative overflow-hidden py-14 sm:py-20 lg:py-24">
-          {/* Decorative M3 Pastel Orbs */}
+        {/* 1. HERO — ABOUT US */}
+        <section className="relative overflow-hidden py-16 sm:py-24">
           <div className="pointer-events-none absolute -right-28 -top-24 h-80 w-80 rounded-full bg-[#8E7CF0]/18 blur-3xl" />
           <div className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-[#FCD574]/14 blur-3xl" />
 
-          <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-            <div className="lg:col-span-7 animate-fade-up">
-              <span
-                className="m3-chip mb-5 border"
-                style={{
-                  backgroundColor: 'var(--md-butter-container)',
-                  color: 'var(--md-on-butter-container)',
-                  borderColor: 'var(--md-butter-border)',
-                }}
-              >
-                <BookOpen className="h-3.5 w-3.5" />
-                Aravind Tuition Center
-              </span>
-
-              <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-[56px] lg:leading-[1.08]">
-                Focused coaching.{' '}
-                <span className="text-[var(--md-primary)]">Connected parents.</span>
-              </h1>
-
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--md-on-surface-variant)] sm:text-lg">
-                Dedicated Morning and Evening tuition batches paired with the{' '}
-                <strong className="text-[var(--md-on-surface)]">ATC Portal</strong> mobile app — keeping every parent informed on attendance, timings, fees, test scores, and study notes in real time.
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href="#programs"
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--md-primary)] px-6 py-3.5 text-sm font-bold text-[var(--md-on-primary)] shadow-md hover:opacity-95 active:scale-[0.98] transition"
-                >
-                  Explore Programs
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-                <a
-                  href="#portal"
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--md-outline-variant)] bg-[var(--md-surface)] px-6 py-3.5 text-sm font-bold text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container)] transition"
-                >
-                  <Smartphone className="h-4 w-4 text-[var(--md-primary)]" />
-                  ATC Portal App
-                </a>
-              </div>
-
-              <div className="mt-9 flex flex-wrap gap-x-6 gap-y-2.5 text-xs font-semibold text-[var(--md-on-surface-muted)]">
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-[#8AC985]" />
-                  Morning &amp; Evening Batches
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-[#8AC985]" />
-                  Instant Attendance Alerts
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-[#8AC985]" />
-                  Single Login for Siblings
-                </span>
-              </div>
+          <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8 animate-fade-up">
+            <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center overflow-hidden rounded-3xl border border-[var(--md-outline)] bg-[var(--md-surface)] p-1 shadow-lg">
+              <img src="/logo.png" alt={SITE.name} className="h-full w-full scale-110 object-contain" />
             </div>
 
-            <div className="lg:col-span-5 animate-float-slow">
-              <PortalPreview />
+            <span
+              className="m3-chip mb-5 border"
+              style={{
+                backgroundColor: 'var(--md-butter-container)',
+                color: 'var(--md-on-butter-container)',
+                borderColor: 'var(--md-butter-border)',
+              }}
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              About Aravind Tuition Center
+            </span>
+
+            <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-[56px] lg:leading-[1.08]">
+              Focused coaching.{' '}
+              <span className="text-[var(--md-primary)]">Trusted by parents.</span>
+            </h1>
+
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--md-on-surface-variant)] sm:text-lg">
+              We combine dedicated Morning and Evening coaching batches with personal attention, frequent tests, and complete transparency — keeping every parent updated in real time through our companion <strong className="text-[var(--md-on-surface)]">ATC Portal</strong> mobile app.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="#about"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--md-primary)] px-6 py-3.5 text-sm font-bold text-[var(--md-on-primary)] shadow-md hover:opacity-95 active:scale-[0.98] transition"
+              >
+                Why We Are Different
+                <ArrowRight className="h-4 w-4" />
+              </a>
+              <a
+                href="#app"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--md-outline-variant)] bg-[var(--md-surface)] px-6 py-3.5 text-sm font-bold text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container)] transition"
+              >
+                <Smartphone className="h-4 w-4 text-[var(--md-primary)]" />
+                Get Parent App
+              </a>
             </div>
           </div>
         </section>
 
-        {/* HIGHLIGHTS */}
-        <section id="features" className="py-14 sm:py-20">
+        {/* 2. WHY WE ARE THE BEST */}
+        <section id="about" className="py-14 sm:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--md-primary)]">
-                Why Parents Choose Us
+                Why We Are the Best
               </p>
               <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                Clarity &amp; peace of mind every single day
+                Personal care meets modern parent transparency
               </h2>
             </div>
 
@@ -320,24 +313,16 @@ export const App: React.FC = () => {
           </div>
         </section>
 
-        {/* PROGRAMS */}
+        {/* 3. PROGRAMS & SESSIONS */}
         <section id="programs" className="py-14 sm:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div className="max-w-2xl">
-                <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--md-primary)]">
-                  Academic Structure
-                </p>
-                <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                  Built for steady understanding and strong results
-                </h2>
-              </div>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--md-primary)] hover:underline"
-              >
-                Enquire about classes <ArrowRight className="h-4 w-4" />
-              </a>
+            <div className="max-w-2xl">
+              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--md-primary)]">
+                What We Offer
+              </p>
+              <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                Built for steady understanding and strong results
+              </h2>
             </div>
 
             <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">
@@ -361,27 +346,11 @@ export const App: React.FC = () => {
                 </div>
               ))}
             </div>
-          </div>
-        </section>
 
-        {/* SESSIONS */}
-        <section id="sessions" className="py-14 sm:py-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl">
-              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--md-primary)]">
-                Flexible Daily Schedule
-              </p>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                Morning &amp; Evening sessions
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--md-on-surface-muted)]">
-                Students can enroll in Morning, Evening, or multiple batches based on their school timetable. Any timing update or holiday is notified directly to parents.
-              </p>
-            </div>
-
-            <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+            {/* Morning & Evening Sessions */}
+            <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
               <div
-                className="rounded-[28px] border p-7"
+                className="rounded-[28px] border p-6 sm:p-7"
                 style={{
                   backgroundColor: 'var(--md-butter-container)',
                   borderColor: 'var(--md-butter-border)',
@@ -389,30 +358,30 @@ export const App: React.FC = () => {
               >
                 <div className="flex items-center gap-3">
                   <div
-                    className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--md-surface)]"
+                    className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--md-surface)]"
                     style={{ color: 'var(--md-on-butter-container)' }}
                   >
-                    <Sun className="h-6 w-6" />
+                    <Sun className="h-5 w-5" />
                   </div>
                   <div>
                     <p
-                      className="text-xs font-extrabold uppercase tracking-wider"
+                      className="text-[11px] font-extrabold uppercase tracking-wider"
                       style={{ color: 'var(--md-on-butter-container)' }}
                     >
                       AM Slot
                     </p>
-                    <h3 className="text-xl font-extrabold text-[var(--md-on-surface)]">
+                    <h3 className="text-lg font-extrabold text-[var(--md-on-surface)]">
                       Morning Session
                     </h3>
                   </div>
                 </div>
-                <p className="mt-4 text-sm leading-relaxed text-[var(--md-on-surface-variant)]">
-                  Start the day with fresh focus before school hours. Parents receive instant morning arrival notifications and can view any schedule updates on their Home screen.
+                <p className="mt-3 text-sm leading-relaxed text-[var(--md-on-surface-variant)]">
+                  Start the day with fresh focus before school hours, with instant morning arrival notifications and advance schedule updates.
                 </p>
               </div>
 
               <div
-                className="rounded-[28px] border p-7"
+                className="rounded-[28px] border p-6 sm:p-7"
                 style={{
                   backgroundColor: 'var(--md-primary-container)',
                   borderColor: 'var(--md-outline-variant)',
@@ -420,86 +389,187 @@ export const App: React.FC = () => {
               >
                 <div className="flex items-center gap-3">
                   <div
-                    className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--md-surface)]"
+                    className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--md-surface)]"
                     style={{ color: 'var(--md-primary)' }}
                   >
-                    <Moon className="h-6 w-6" />
+                    <Moon className="h-5 w-5" />
                   </div>
                   <div>
                     <p
-                      className="text-xs font-extrabold uppercase tracking-wider"
+                      className="text-[11px] font-extrabold uppercase tracking-wider"
                       style={{ color: 'var(--md-on-primary-container)' }}
                     >
                       PM Slot
                     </p>
-                    <h3 className="text-xl font-extrabold text-[var(--md-on-surface)]">
+                    <h3 className="text-lg font-extrabold text-[var(--md-on-surface)]">
                       Evening Session
                     </h3>
                   </div>
                 </div>
-                <p className="mt-4 text-sm leading-relaxed text-[var(--md-on-surface-variant)]">
-                  Structured after-school coaching for homework reinforcement, exam preparation, and regular tests — with live attendance tracking and timely alerts.
+                <p className="mt-3 text-sm leading-relaxed text-[var(--md-on-surface-variant)]">
+                  Structured after-school coaching for homework support, revision, and unit tests — with real-time parent updates.
                 </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* PARENT APP */}
-        <section id="portal" className="py-14 sm:py-20">
+        {/* 4. ABOUT THE APP + QR CODE TO DOWNLOAD */}
+        <section id="app" className="py-14 sm:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl">
-              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--md-primary)]">
-                Digital Companion
-              </p>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                Stay connected with the ATC Portal app
-              </h2>
-            </div>
-
-            <div className="m3-card mt-10 p-7 sm:p-10">
-              <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
-                <div className="max-w-xl">
+            <div className="m3-card overflow-hidden p-7 sm:p-10">
+              <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+                <div className="lg:col-span-7">
                   <span className="m3-chip bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)]">
                     <Smartphone className="h-3.5 w-3.5" />
-                    Parent Mobile App
+                    ATC Portal Mobile App
                   </span>
-                  <h3 className="mt-4 text-2xl font-extrabold">ATC Portal — For Parents &amp; Students</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--md-on-surface-muted)]">
-                    Designed for simplicity so every parent can check daily updates in one tap. Supports Light, Dark, and System themes along with secure single-device login.
+                  <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                    Download the parent app
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--md-on-surface-muted)] sm:text-base">
+                    Everything about your child’s tuition — daily arrival banners, schedule changes, monthly attendance calendar, fee receipts, test results, and view-only study notes — inside one clean, lightweight Android app.
                   </p>
-                  <p className="mt-4 text-xs font-medium text-[var(--md-on-surface-muted)]">
-                    {SITE.portalAppNote}
-                  </p>
+
+                  <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    {[
+                      'Instant WhatsApp-style alert banners',
+                      'One login for multiple siblings',
+                      'Light, Dark & System themes',
+                      'Single-device privacy protection',
+                    ].map((pt) => (
+                      <div
+                        key={pt}
+                        className="flex items-center gap-2 rounded-2xl bg-[var(--md-surface-container)] px-3.5 py-2.5 text-xs font-semibold"
+                      >
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#8AC985]" />
+                        <span>{pt}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-7 flex flex-wrap items-center gap-3">
+                    {hasAppLink ? (
+                      <a
+                        href={SITE.appDownloadUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full bg-[var(--md-primary)] px-6 py-3.5 text-sm font-bold text-[var(--md-on-primary)] shadow-md hover:opacity-95 active:scale-[0.98] transition"
+                      >
+                        <Download className="h-4 w-4" />
+                        Download ATC Portal App
+                      </a>
+                    ) : (
+                      <a
+                        href="#contact"
+                        className="inline-flex items-center gap-2 rounded-full bg-[var(--md-primary)] px-6 py-3.5 text-sm font-bold text-[var(--md-on-primary)] shadow-md hover:opacity-95 active:scale-[0.98] transition"
+                      >
+                        <Download className="h-4 w-4" />
+                        Request App at Center
+                      </a>
+                    )}
+                    <a
+                      href="#how-to-login"
+                      className="inline-flex items-center gap-2 rounded-full border border-[var(--md-outline-variant)] bg-[var(--md-surface-container)] px-5 py-3.5 text-sm font-bold text-[var(--md-on-surface)] hover:opacity-90 transition"
+                    >
+                      How to Login
+                      <ArrowRight className="h-4 w-4" />
+                    </a>
+                  </div>
                 </div>
 
-                <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2 lg:max-w-xl">
-                  {[
-                    [CalendarClock, 'Live schedule & change banners'],
-                    [Users, 'Multi-child single parent login'],
-                    [CheckCircle2, 'Monthly attendance calendar'],
-                    [Receipt, 'Fee reminders & paid receipts'],
-                    [Trophy, 'Test scores & class stats'],
-                    [ShieldCheck, 'Watermarked view-only notes'],
-                  ].map(([IconComp, label]) => {
-                    const I = IconComp as React.ComponentType<{ className?: string }>;
-                    return (
-                      <div
-                        key={label as string}
-                        className="flex items-center gap-2.5 rounded-2xl bg-[var(--md-surface-container)] px-3.5 py-3 text-xs font-semibold"
-                      >
-                        <I className="h-4 w-4 shrink-0 text-[var(--md-primary)]" />
-                        <span>{label as string}</span>
-                      </div>
-                    );
-                  })}
+                {/* Right: QR Code Card */}
+                <div className="flex justify-center lg:col-span-5">
+                  <div className="w-full max-w-[280px] rounded-[28px] border border-[var(--md-outline-variant)] bg-[var(--md-surface-container)] p-6 text-center">
+                    <div className="mx-auto flex h-48 w-48 items-center justify-center rounded-2xl bg-white p-3 shadow-md">
+                      {hasAppLink ? (
+                        <QRCodeSVG
+                          value={SITE.appDownloadUrl}
+                          size={168}
+                          level="M"
+                          fgColor="#1A1B23"
+                          bgColor="#FFFFFF"
+                        />
+                      ) : (
+                        <div className="flex flex-col items-center justify-center text-center text-[#1A1B23]">
+                          <QrCode className="h-16 w-16 text-[#5E4ED8]" />
+                          <p className="mt-2 text-[11px] font-extrabold">QR Coming Soon</p>
+                          <p className="mt-0.5 text-[9.5px] font-medium text-[#66697B]">
+                            Ask the center for the direct APK
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                    <p className="mt-4 text-sm font-extrabold">Scan to Download</p>
+                    <p className="mt-1 text-xs text-[var(--md-on-surface-muted)]">
+                      {hasAppLink
+                        ? 'Open your phone camera and scan to install ATC Portal.'
+                        : 'Direct download QR will activate here once published.'}
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* FAQ */}
+        {/* 5. HOW TO LOGIN (WITH APP SCREENSHOTS) */}
+        <section id="how-to-login" className="py-14 sm:py-20">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--md-primary)]">
+                Quick Setup Guide
+              </p>
+              <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                How to login in 3 simple steps
+              </h2>
+              <p className="mt-2.5 text-sm text-[var(--md-on-surface-muted)]">
+                {SITE.portalAppNote}
+              </p>
+            </div>
+
+            <div className="mt-10">
+              <LoginWalkthrough />
+            </div>
+
+            {/* 6. INTERACTIVE APP PREVIEW — BELOW THE SCREENSHOTS */}
+            <div className="mt-20 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-6">
+                <span className="m3-chip bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)]">
+                  <Smartphone className="h-3.5 w-3.5" />
+                  Try the Interface
+                </span>
+                <h3 className="mt-4 text-2xl font-extrabold tracking-tight sm:text-3xl">
+                  Preview the ATC Portal app live
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--md-on-surface-muted)]">
+                  Tap through all 6 bottom tabs — <strong className="text-[var(--md-on-surface)]">Home, Attendance, Payments, Marks, Notes,</strong> and <strong className="text-[var(--md-on-surface)]">Settings</strong> — or switch between students to see exactly how the mobile app works for parents.
+                </p>
+
+                <div className="mt-6 space-y-2.5 text-xs font-semibold text-[var(--md-on-surface-variant)]">
+                  <div className="flex items-center gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#8AC985]" />
+                    <span>Tap <strong className="text-[var(--md-on-surface)]">Student 1 / Student 2</strong> to test sibling switching</span>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#8AC985]" />
+                    <span>Matches the exact dark theme &amp; 6-tab navigation of the real app</span>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#8AC985]" />
+                    <span>All numbers shown are sample preview data</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6">
+                <PortalPreview />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 7. FAQ */}
         <section id="faq" className="py-14 sm:py-20">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <div className="text-center">
@@ -540,7 +610,7 @@ export const App: React.FC = () => {
           </div>
         </section>
 
-        {/* CONTACT / LOCATION & MAPS */}
+        {/* 8. CONTACT & LOCATION */}
         <section id="contact" className="py-14 sm:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
@@ -555,172 +625,145 @@ export const App: React.FC = () => {
               </p>
             </div>
 
-            {(() => {
-              const hasMapQuery = SITE.mapsQuery.trim().length > 0;
-              const navHref =
-                SITE.mapsUrl.trim() ||
-                (hasMapQuery
-                  ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.mapsQuery.trim())}`
-                  : '');
-              const embedSrc = hasMapQuery
-                ? `https://maps.google.com/maps?q=${encodeURIComponent(SITE.mapsQuery.trim())}&z=16&output=embed`
-                : '';
+            <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12">
+              <div className="flex flex-col gap-4 lg:col-span-5">
+                {SITE.contactEmail ? (
+                  <a
+                    href={`mailto:${SITE.contactEmail}`}
+                    className="m3-card m3-card-hover flex items-center gap-4 p-5"
+                  >
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)]">
+                      <Mail className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--md-on-surface-muted)]">
+                        Email Us
+                      </p>
+                      <p className="truncate text-sm font-extrabold text-[var(--md-on-surface)]">
+                        {SITE.contactEmail}
+                      </p>
+                    </div>
+                    <ExternalLink className="h-4 w-4 shrink-0 text-[var(--md-on-surface-muted)]" />
+                  </a>
+                ) : null}
 
-              return (
-                <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12">
-                  {/* Left: Contact Cards */}
-                  <div className="flex flex-col gap-4 lg:col-span-5">
-                    {SITE.contactEmail ? (
-                      <a
-                        href={`mailto:${SITE.contactEmail}`}
-                        className="m3-card m3-card-hover flex items-center gap-4 p-5"
-                      >
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)]">
-                          <Mail className="h-5 w-5" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--md-on-surface-muted)]">
-                            Email Us
-                          </p>
-                          <p className="truncate text-sm font-extrabold text-[var(--md-on-surface)]">
-                            {SITE.contactEmail}
-                          </p>
-                        </div>
-                        <ExternalLink className="h-4 w-4 shrink-0 text-[var(--md-on-surface-muted)]" />
-                      </a>
-                    ) : null}
+                {SITE.contactPhone ? (
+                  <a
+                    href={`tel:${SITE.contactPhone}`}
+                    className="m3-card m3-card-hover flex items-center gap-4 p-5"
+                  >
+                    <div
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border"
+                      style={{
+                        backgroundColor: 'var(--md-sage-container)',
+                        color: 'var(--md-on-sage-container)',
+                        borderColor: 'var(--md-sage-border)',
+                      }}
+                    >
+                      <Phone className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--md-on-surface-muted)]">
+                        Call Us
+                      </p>
+                      <p className="truncate text-sm font-extrabold text-[var(--md-on-surface)]">
+                        {SITE.contactPhone}
+                      </p>
+                    </div>
+                    <ExternalLink className="h-4 w-4 shrink-0 text-[var(--md-on-surface-muted)]" />
+                  </a>
+                ) : null}
 
-                    {SITE.contactPhone ? (
-                      <a
-                        href={`tel:${SITE.contactPhone}`}
-                        className="m3-card m3-card-hover flex items-center gap-4 p-5"
-                      >
-                        <div
-                          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border"
-                          style={{
-                            backgroundColor: 'var(--md-sage-container)',
-                            color: 'var(--md-on-sage-container)',
-                            borderColor: 'var(--md-sage-border)',
-                          }}
-                        >
-                          <Phone className="h-5 w-5" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--md-on-surface-muted)]">
-                            Call Us
-                          </p>
-                          <p className="truncate text-sm font-extrabold text-[var(--md-on-surface)]">
-                            {SITE.contactPhone}
-                          </p>
-                        </div>
-                        <ExternalLink className="h-4 w-4 shrink-0 text-[var(--md-on-surface-muted)]" />
-                      </a>
-                    ) : null}
-
-                    <div className="m3-card flex flex-1 flex-col justify-between p-5">
-                      <div className="flex items-start gap-4">
-                        <div
-                          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border"
-                          style={{
-                            backgroundColor: 'var(--md-butter-container)',
-                            color: 'var(--md-on-butter-container)',
-                            borderColor: 'var(--md-butter-border)',
-                          }}
-                        >
-                          <MapPin className="h-5 w-5" />
-                        </div>
-                        <div className="min-w-0">
-                          <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--md-on-surface-muted)]">
-                            Center Location
-                          </p>
-                          <p className="mt-0.5 text-sm font-extrabold">{SITE.locationTitle}</p>
-                          <p className="mt-1 text-xs leading-relaxed text-[var(--md-on-surface-muted)]">
-                            {hasMapQuery
-                              ? SITE.mapsQuery
-                              : 'Share your Google Maps link or exact address to enable live map preview and one-tap navigation.'}
-                          </p>
-                        </div>
-                      </div>
-
-                      {navHref ? (
-                        <a
-                          href={navHref}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--md-primary)] px-5 py-3 text-xs font-bold text-[var(--md-on-primary)] shadow-md hover:opacity-95 active:scale-[0.98] transition"
-                        >
-                          <Navigation className="h-4 w-4" />
-                          Navigate in Google Maps
-                        </a>
-                      ) : (
-                        <a
-                          href={`mailto:${SITE.contactEmail}?subject=Location%20%26%20Admission%20Enquiry`}
-                          className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--md-primary)] px-5 py-3 text-xs font-bold text-[var(--md-on-primary)] shadow-md hover:opacity-95 active:scale-[0.98] transition"
-                        >
-                          <Mail className="h-4 w-4" />
-                          Send Email Enquiry
-                        </a>
-                      )}
+                <div className="m3-card flex flex-1 flex-col justify-between p-5">
+                  <div className="flex items-start gap-4">
+                    <div
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border"
+                      style={{
+                        backgroundColor: 'var(--md-butter-container)',
+                        color: 'var(--md-on-butter-container)',
+                        borderColor: 'var(--md-butter-border)',
+                      }}
+                    >
+                      <MapPin className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--md-on-surface-muted)]">
+                        Center Location
+                      </p>
+                      <p className="mt-0.5 text-sm font-extrabold">{SITE.locationTitle}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-[var(--md-on-surface-muted)]">
+                        {hasMapQuery
+                          ? SITE.mapsQuery
+                          : 'Open during Morning & Evening coaching hours. Email us anytime for admissions and directions.'}
+                      </p>
                     </div>
                   </div>
 
-                  {/* Right: Live Google Maps Card */}
-                  <div className="m3-card relative overflow-hidden p-2 lg:col-span-7 min-h-[300px] sm:min-h-[340px]">
-                    {embedSrc ? (
-                      <div className="relative h-full w-full overflow-hidden rounded-[22px]">
-                        <iframe
-                          title={`${SITE.name} on Google Maps`}
-                          src={embedSrc}
-                          className="h-full min-h-[300px] w-full border-0"
-                          loading="lazy"
-                          referrerPolicy="no-referrer-when-downgrade"
-                          allowFullScreen
-                        />
-                        {navHref ? (
-                          <a
-                            href={navHref}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-[var(--md-primary)] px-4 py-2 text-xs font-bold text-[var(--md-on-primary)] shadow-lg hover:opacity-95 transition"
-                          >
-                            <Navigation className="h-3.5 w-3.5" />
-                            Open Directions
-                          </a>
-                        ) : null}
-                      </div>
-                    ) : (
-                      <div className="flex h-full min-h-[300px] flex-col items-center justify-center rounded-[22px] bg-[var(--md-surface-container)] p-6 text-center">
-                        <div
-                          className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border"
-                          style={{
-                            backgroundColor: 'var(--md-butter-container)',
-                            color: 'var(--md-on-butter-container)',
-                            borderColor: 'var(--md-butter-border)',
-                          }}
-                        >
-                          <MapPin className="h-6 w-6" />
-                        </div>
-                        <p className="text-sm font-extrabold">Google Maps Pin Ready</p>
-                        <p className="mt-1.5 max-w-sm text-xs leading-relaxed text-[var(--md-on-surface-muted)]">
-                          Send your exact Google Maps link, coordinates, or street address and the live interactive map + one-tap navigation will appear right here.
-                        </p>
-                        {navHref ? (
-                          <a
-                            href={navHref}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="mt-4 inline-flex items-center gap-2 rounded-full bg-[var(--md-primary)] px-5 py-2.5 text-xs font-bold text-[var(--md-on-primary)] shadow-md"
-                          >
-                            <Navigation className="h-4 w-4" />
-                            Open in Google Maps
-                          </a>
-                        ) : null}
-                      </div>
-                    )}
-                  </div>
+                  {navHref ? (
+                    <a
+                      href={navHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--md-primary)] px-5 py-3 text-xs font-bold text-[var(--md-on-primary)] shadow-md hover:opacity-95 active:scale-[0.98] transition"
+                    >
+                      <Navigation className="h-4 w-4" />
+                      Navigate in Google Maps
+                    </a>
+                  ) : (
+                    <a
+                      href={`mailto:${SITE.contactEmail}?subject=Admission%20%26%20Location%20Enquiry`}
+                      className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--md-primary)] px-5 py-3 text-xs font-bold text-[var(--md-on-primary)] shadow-md hover:opacity-95 active:scale-[0.98] transition"
+                    >
+                      <Mail className="h-4 w-4" />
+                      Email for Directions
+                    </a>
+                  )}
                 </div>
-              );
-            })()}
+              </div>
+
+              <div className="m3-card relative overflow-hidden p-2 lg:col-span-7 min-h-[300px] sm:min-h-[340px]">
+                {embedSrc ? (
+                  <div className="relative h-full w-full overflow-hidden rounded-[22px]">
+                    <iframe
+                      title={`${SITE.name} on Google Maps`}
+                      src={embedSrc}
+                      className="h-full min-h-[300px] w-full border-0"
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      allowFullScreen
+                    />
+                    {navHref ? (
+                      <a
+                        href={navHref}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-[var(--md-primary)] px-4 py-2 text-xs font-bold text-[var(--md-on-primary)] shadow-lg hover:opacity-95 transition"
+                      >
+                        <Navigation className="h-3.5 w-3.5" />
+                        Open Directions
+                      </a>
+                    ) : null}
+                  </div>
+                ) : (
+                  <div className="flex h-full min-h-[300px] flex-col items-center justify-center rounded-[22px] bg-[var(--md-surface-container)] p-6 text-center">
+                    <div
+                      className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border"
+                      style={{
+                        backgroundColor: 'var(--md-butter-container)',
+                        color: 'var(--md-on-butter-container)',
+                        borderColor: 'var(--md-butter-border)',
+                      }}
+                    >
+                      <MapPin className="h-6 w-6" />
+                    </div>
+                    <p className="text-sm font-extrabold">{SITE.name}</p>
+                    <p className="mt-1.5 max-w-sm text-xs leading-relaxed text-[var(--md-on-surface-muted)]">
+                      Visit us during Morning or Evening coaching sessions. Reach out via email for admissions and directions.
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
         </section>
       </main>
@@ -741,10 +784,10 @@ export const App: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-5 text-xs font-semibold text-[var(--md-on-surface-muted)]">
-            <a href="#features" className="hover:text-[var(--md-on-surface)] transition">Why ATC</a>
+            <a href="#about" className="hover:text-[var(--md-on-surface)] transition">Why Us</a>
             <a href="#programs" className="hover:text-[var(--md-on-surface)] transition">Programs</a>
-            <a href="#sessions" className="hover:text-[var(--md-on-surface)] transition">Sessions</a>
-            <a href="#portal" className="hover:text-[var(--md-on-surface)] transition">Parent App</a>
+            <a href="#app" className="hover:text-[var(--md-on-surface)] transition">Download App</a>
+            <a href="#how-to-login" className="hover:text-[var(--md-on-surface)] transition">How to Login</a>
             <a href="#faq" className="hover:text-[var(--md-on-surface)] transition">FAQ</a>
             <a href="#contact" className="hover:text-[var(--md-on-surface)] transition">Contact</a>
           </div>
