@@ -17,9 +17,9 @@ import {
   Users,
 } from 'lucide-react';
 
-type AppTab = 'home' | 'attendance' | 'payments' | 'marks' | 'notes' | 'settings';
+export type AppTab = 'home' | 'attendance' | 'payments' | 'marks' | 'notes' | 'settings';
 
-const TAB_ITEMS: { id: AppTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+export const TAB_ITEMS: { id: AppTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: 'home', label: 'Home', icon: Home },
   { id: 'attendance', label: 'Attendance', icon: CheckCircle2 },
   { id: 'payments', label: 'Payments', icon: Receipt },
@@ -37,13 +37,84 @@ const HEADER_TITLE: Record<AppTab, string> = {
   settings: 'Settings',
 };
 
+export const TAB_DESCRIPTIONS: Record<
+  AppTab,
+  {
+    badge: string;
+    title: string;
+    desc: string;
+    points: string[];
+  }
+> = {
+  home: {
+    badge: 'Home Dashboard',
+    title: 'Everything at a glance',
+    desc: 'Open the app to see today’s Morning and Evening timings, any schedule changes, and one-tap shortcuts to attendance, payments, marks, and notes.',
+    points: [
+      'Live On Time, Rescheduled & Cancelled banners',
+      'Instant switching between enrolled siblings',
+      'One-tap access to every parent feature',
+    ],
+  },
+  attendance: {
+    badge: 'Attendance Tracking',
+    title: 'Daily check-in & monthly calendar',
+    desc: 'Know the moment your child reaches class or misses a session, with a clean color-coded calendar for the full month.',
+    points: [
+      'Instant Present / Absent popup notification',
+      'Today’s status for every child in one card',
+      'Clear monthly summary of Present & Absent days',
+    ],
+  },
+  payments: {
+    badge: 'Fee Transparency',
+    title: 'Clear dues & instant receipts',
+    desc: 'Never miss a fee due date or lose track of a payment. View pending fees, advance/yearly coverage, and confirmed receipts right inside the app.',
+    points: [
+      'Instant receipt alert once payment is logged',
+      'Supports monthly & yearly/advance fee plans',
+      'Last 6 months of paid receipts always visible',
+    ],
+  },
+  marks: {
+    badge: 'Test Results',
+    title: 'Private scores & class progress',
+    desc: 'Track how your child is performing in every unit and model test with quick comparison against class averages — without exposing anyone else’s details.',
+    points: [
+      'Published scores pushed right to your phone',
+      'Shows only Class Avg, High & Low numbers',
+      'Instant alert if any mark is corrected or updated',
+    ],
+  },
+  notes: {
+    badge: 'Study Materials',
+    title: 'Organized notes & revision sheets',
+    desc: 'Formula sheets, key takeaways, and exam prep PDFs shared straight to your child’s class so nothing gets lost in busy chat groups.',
+    points: [
+      'Delivered directly to the right class or batch',
+      'Smooth two-finger pinch zoom for easy reading',
+      'Clean, clutter-free library ready before exams',
+    ],
+  },
+  settings: {
+    badge: 'Simple Controls',
+    title: 'Clean, fuss-free parent settings',
+    desc: 'No confusing menus — just pick your preferred theme, update your password anytime, and stay comfortably signed in.',
+    points: [
+      'Light, Dark & System automatic appearance',
+      'Change your password securely anytime',
+      'Stays logged in until you tap Sign Out',
+    ],
+  },
+};
+
 /**
- * Interactive replica matching the EXACT ATC Portal Android app
- * (Obsidian #1A1B23, Graphite #23242E, Lavender #8E7CF0, Sage #8AC985, Butter #FCD574, Blush #FFAEC6,
- * and the real 6-tab bottom bar).
+ * Interactive replica matching the EXACT ATC Portal Android app with fixed uniform height across all 6 tabs.
  */
-export const PortalPreview: React.FC = () => {
-  const [tab, setTab] = useState<AppTab>('home');
+export const PortalPreview: React.FC<{
+  tab: AppTab;
+  onTabChange: (tab: AppTab) => void;
+}> = ({ tab, onTabChange }) => {
   const [childIdx, setChildIdx] = useState<0 | 1>(0);
 
   const childName = childIdx === 0 ? 'Student 1' : 'Student 2';
@@ -69,7 +140,7 @@ export const PortalPreview: React.FC = () => {
               className={`rounded-xl border px-3 py-2 text-left transition ${
                 active
                   ? 'border-[#8E7CF0] bg-[#2E2A4A]'
-                  : 'border-[#323443] bg-[#23242E] opacity-80'
+                  : 'border-[#323443] bg-[#23242E] opacity-80 hover:opacity-100'
               }`}
             >
               <p className="text-[11px] font-extrabold text-white">{c.name}</p>
@@ -86,17 +157,17 @@ export const PortalPreview: React.FC = () => {
       {/* Subtle pastel ambient glow */}
       <div className="pointer-events-none absolute -inset-5 rounded-[48px] bg-gradient-to-br from-[#8E7CF0]/20 via-[#8AC985]/12 to-[#FCD574]/18 blur-2xl" />
 
-      {/* Real dark mobile frame matching ATC Portal */}
+      {/* Real dark mobile frame matching ATC Portal — FIXED UNIFORM HEIGHT */}
       <div className="relative flex flex-col overflow-hidden rounded-[36px] border-2 border-[#323443] bg-[#1A1B23] text-[#F8F8FA] shadow-2xl">
         {/* Android Status Bar */}
-        <div className="flex items-center justify-between px-5 pt-3 pb-1.5 text-[10px] font-semibold text-[#C4C6D6]">
+        <div className="flex shrink-0 items-center justify-between px-5 pt-3 pb-1.5 text-[10px] font-semibold text-[#C4C6D6]">
           <span>4:56</span>
           <div className="h-3.5 w-16 rounded-full bg-[#111218]" />
           <span>5G · 81%</span>
         </div>
 
         {/* App Header Bar */}
-        <div className="flex items-center justify-between border-b border-[#2B2D3A] px-4 py-3">
+        <div className="flex h-[60px] shrink-0 items-center justify-between border-b border-[#2B2D3A] px-4">
           <div>
             <p className="text-base font-extrabold tracking-tight text-white">
               {HEADER_TITLE[tab]}
@@ -113,13 +184,12 @@ export const PortalPreview: React.FC = () => {
           </div>
         </div>
 
-        {/* Scrollable Screen Body */}
-        <div className="min-h-[370px] p-4">
+        {/* Fixed-Height Screen Body — identical phone height across ALL 6 tabs */}
+        <div className="h-[465px] overflow-y-auto p-4">
           {tab === 'home' && (
             <div className="space-y-3">
               <SiblingSwitcher />
 
-              {/* Today's Session Card */}
               <div className="rounded-2xl border border-[#323443] bg-[#23242E] p-3.5">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-[#FCD574]">
@@ -137,41 +207,40 @@ export const PortalPreview: React.FC = () => {
                 </p>
               </div>
 
-              {/* Pastel Quick Access Tiles */}
               <div className="grid grid-cols-2 gap-2.5">
                 <button
                   type="button"
-                  onClick={() => setTab('attendance')}
-                  className="rounded-2xl bg-[#8AC985] p-3 text-left text-[#15161E] transition hover:opacity-95"
+                  onClick={() => onTabChange('attendance')}
+                  className="rounded-2xl bg-[#8AC985] p-3.5 text-left text-[#15161E] transition hover:opacity-95"
                 >
-                  <CheckCircle2 className="h-4 w-4 mb-2 opacity-80" />
+                  <CheckCircle2 className="mb-2 h-4 w-4 opacity-80" />
                   <p className="text-xs font-black">Attendance</p>
                   <p className="text-[10px] font-semibold opacity-75">Monthly Calendar</p>
                 </button>
                 <button
                   type="button"
-                  onClick={() => setTab('payments')}
-                  className="rounded-2xl bg-[#FCD574] p-3 text-left text-[#15161E] transition hover:opacity-95"
+                  onClick={() => onTabChange('payments')}
+                  className="rounded-2xl bg-[#FCD574] p-3.5 text-left text-[#15161E] transition hover:opacity-95"
                 >
-                  <Receipt className="h-4 w-4 mb-2 opacity-80" />
+                  <Receipt className="mb-2 h-4 w-4 opacity-80" />
                   <p className="text-xs font-black">Payments</p>
                   <p className="text-[10px] font-semibold opacity-75">Dues &amp; Receipts</p>
                 </button>
                 <button
                   type="button"
-                  onClick={() => setTab('marks')}
-                  className="rounded-2xl bg-[#8E7CF0] p-3 text-left text-[#15161E] transition hover:opacity-95"
+                  onClick={() => onTabChange('marks')}
+                  className="rounded-2xl bg-[#8E7CF0] p-3.5 text-left text-[#15161E] transition hover:opacity-95"
                 >
-                  <Trophy className="h-4 w-4 mb-2 opacity-80" />
+                  <Trophy className="mb-2 h-4 w-4 opacity-80" />
                   <p className="text-xs font-black">Marks</p>
                   <p className="text-[10px] font-semibold opacity-75">Test Scores</p>
                 </button>
                 <button
                   type="button"
-                  onClick={() => setTab('notes')}
-                  className="rounded-2xl bg-[#FFAEC6] p-3 text-left text-[#15161E] transition hover:opacity-95"
+                  onClick={() => onTabChange('notes')}
+                  className="rounded-2xl bg-[#FFAEC6] p-3.5 text-left text-[#15161E] transition hover:opacity-95"
                 >
-                  <FileText className="h-4 w-4 mb-2 opacity-80" />
+                  <FileText className="mb-2 h-4 w-4 opacity-80" />
                   <p className="text-xs font-black">Study Notes</p>
                   <p className="text-[10px] font-semibold opacity-75">Revision PDFs</p>
                 </button>
@@ -271,10 +340,10 @@ export const PortalPreview: React.FC = () => {
 
               <div className="rounded-2xl border border-[#323443] bg-[#23242E] p-3.5 space-y-2">
                 <p className="text-xs font-extrabold text-white">Payment History (6 Months)</p>
-                {['Latest Cycle', 'Previous Cycle'].map((row) => (
+                {['Latest Cycle', 'Previous Cycle', 'Two Months Ago'].map((row) => (
                   <div
                     key={row}
-                    className="flex items-center justify-between rounded-xl bg-[#2A2B37] px-3 py-2"
+                    className="flex items-center justify-between rounded-xl bg-[#2A2B37] px-3 py-2.5"
                   >
                     <div>
                       <p className="text-[11px] font-bold text-white">{row}</p>
@@ -319,9 +388,12 @@ export const PortalPreview: React.FC = () => {
                   </div>
                 </div>
               </div>
-              <p className="px-1 text-[10px] leading-relaxed text-[#888B9F]">
-                Privacy-first: shows only your child&apos;s mark plus numeric class stats — never other students&apos; names or scores.
-              </p>
+              <div className="rounded-2xl border border-[#323443] bg-[#23242E] p-3.5">
+                <p className="text-[10.5px] font-bold text-white">Recent Tests (Last 30 Days)</p>
+                <p className="mt-1 text-[10px] leading-relaxed text-[#888B9F]">
+                  Privacy-first: shows only your child&apos;s mark plus numeric class stats — never other students&apos; names or scores.
+                </p>
+              </div>
             </div>
           )}
 
@@ -344,6 +416,16 @@ export const PortalPreview: React.FC = () => {
                   <Calendar className="h-3.5 w-3.5" />
                   <span>Shared directly with your child&apos;s class</span>
                 </div>
+              </div>
+
+              <div className="rounded-2xl border border-[#323443] bg-[#23242E] p-4 space-y-2">
+                <span className="rounded-full bg-[#362F1D] px-2.5 py-0.5 text-[9.5px] font-bold text-[#FCD574]">
+                  Exam Prep
+                </span>
+                <p className="text-sm font-extrabold text-white">Model Question Paper</p>
+                <p className="text-[10.5px] text-[#888B9F]">
+                  Organized neatly by subject so students can revise anytime before unit tests.
+                </p>
               </div>
             </div>
           )}
@@ -382,7 +464,7 @@ export const PortalPreview: React.FC = () => {
         </div>
 
         {/* EXACT 6-Tab Bottom Bar matching ATC Portal Android App */}
-        <div className="grid grid-cols-6 border-t border-[#2B2D3A] bg-[#16171F] px-1.5 py-2">
+        <div className="grid shrink-0 grid-cols-6 border-t border-[#2B2D3A] bg-[#16171F] px-1.5 py-2">
           {TAB_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = tab === item.id;
@@ -390,7 +472,7 @@ export const PortalPreview: React.FC = () => {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setTab(item.id)}
+                onClick={() => onTabChange(item.id)}
                 className="flex flex-col items-center gap-0.5 py-0.5"
               >
                 <span

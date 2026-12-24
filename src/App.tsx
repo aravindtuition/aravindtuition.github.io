@@ -25,7 +25,12 @@ import {
 import { SITE } from './config/site';
 import { ThemeMode, useTheme } from './context/ThemeContext';
 import { LoginWalkthrough } from './components/LoginWalkthrough';
-import { PortalPreview } from './components/PortalPreview';
+import {
+  AppTab,
+  PortalPreview,
+  TAB_DESCRIPTIONS,
+  TAB_ITEMS,
+} from './components/PortalPreview';
 
 const NAV_LINKS = [
   { href: '#about', label: 'Why Us' },
@@ -119,6 +124,8 @@ export const App: React.FC = () => {
   const { themeMode, setThemeMode } = useTheme();
   const [mobileMenu, setMobileMenu] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [previewTab, setPreviewTab] = useState<AppTab>('home');
+  const activeFeature = TAB_DESCRIPTIONS[previewTab];
 
   const cycleTheme = () => {
     const next: ThemeMode =
@@ -534,35 +541,58 @@ export const App: React.FC = () => {
             {/* 6. INTERACTIVE APP PREVIEW — BELOW THE SCREENSHOTS */}
             <div className="mt-20 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
               <div className="lg:col-span-6">
-                <span className="m3-chip bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)]">
-                  <Smartphone className="h-3.5 w-3.5" />
-                  Try the Interface
-                </span>
-                <h3 className="mt-4 text-2xl font-extrabold tracking-tight sm:text-3xl">
-                  Preview the ATC Portal app live
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--md-on-surface-muted)]">
-                  Tap through all 6 bottom tabs — <strong className="text-[var(--md-on-surface)]">Home, Attendance, Payments, Marks, Notes,</strong> and <strong className="text-[var(--md-on-surface)]">Settings</strong> — or switch between students to see exactly how the mobile app works for parents.
-                </p>
+                {/* Interactive feature pills synced with the phone tabs */}
+                <div className="mb-6 flex flex-wrap gap-2">
+                  {TAB_ITEMS.map((item) => {
+                    const Icon = item.icon;
+                    const active = previewTab === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setPreviewTab(item.id)}
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-bold transition ${
+                          active
+                            ? 'border-[var(--md-primary)] bg-[var(--md-primary)] text-[var(--md-on-primary)] shadow-sm'
+                            : 'border-[var(--md-outline-variant)] bg-[var(--md-surface)] text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container)]'
+                        }`}
+                      >
+                        <Icon className="h-3.5 w-3.5" />
+                        {item.label}
+                      </button>
+                    );
+                  })}
+                </div>
 
-                <div className="mt-6 space-y-2.5 text-xs font-semibold text-[var(--md-on-surface-variant)]">
-                  <div className="flex items-center gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#8AC985]" />
-                    <span>Tap <strong className="text-[var(--md-on-surface)]">Student 1 / Student 2</strong> to test sibling switching</span>
-                  </div>
-                  <div className="flex items-center gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#8AC985]" />
-                    <span>Matches the exact dark theme &amp; 6-tab navigation of the real app</span>
-                  </div>
-                  <div className="flex items-center gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#8AC985]" />
-                    <span>All numbers shown are sample preview data</span>
+                <div key={previewTab} className="animate-fade-up">
+                  <span className="m3-chip bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)]">
+                    <Smartphone className="h-3.5 w-3.5" />
+                    {activeFeature.badge}
+                  </span>
+                  <h3 className="mt-4 text-2xl font-extrabold tracking-tight sm:text-3xl">
+                    {activeFeature.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--md-on-surface-muted)] sm:text-base">
+                    {activeFeature.desc}
+                  </p>
+
+                  <div className="mt-6 space-y-2.5 text-xs font-semibold text-[var(--md-on-surface-variant)] sm:text-sm">
+                    {activeFeature.points.map((pt) => (
+                      <div key={pt} className="flex items-center gap-2.5">
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#8AC985]" />
+                        <span>{pt}</span>
+                      </div>
+                    ))}
                   </div>
                 </div>
+
+                <p className="mt-6 text-[11px] font-medium text-[var(--md-on-surface-muted)]">
+                  Tap any pill above or any bottom tab inside the phone to explore — sample preview data shown.
+                </p>
               </div>
 
               <div className="lg:col-span-6">
-                <PortalPreview />
+                <PortalPreview tab={previewTab} onTabChange={setPreviewTab} />
               </div>
             </div>
           </div>
