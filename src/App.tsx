@@ -37,9 +37,11 @@ import {
 
 const NAV_LINKS = [
   { href: '#about', label: 'Why Us' },
-  { href: '#programs', label: 'Programs' },
-  { href: '#app', label: 'Download App' },
-  { href: '#how-to-login', label: 'How to Login' },
+  { href: '#programs', label: 'Courses' },
+  { href: '#sessions', label: 'Timings' },
+  { href: '#app', label: 'App' },
+  { href: '#how-to-login', label: 'Login' },
+  { href: '#live-preview', label: 'Preview' },
   { href: '#faq', label: 'FAQ' },
   { href: '#contact', label: 'Contact' },
 ];
@@ -188,12 +190,12 @@ export const App: React.FC = () => {
             </div>
           </a>
 
-          <nav className="hidden lg:flex items-center gap-1.5">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="rounded-full px-4 py-2 text-sm font-semibold text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container)] hover:text-[var(--md-on-surface)] transition"
+                className="whitespace-nowrap rounded-full px-2.5 xl:px-3.5 py-2 text-xs xl:text-sm font-semibold text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container)] hover:text-[var(--md-on-surface)] transition"
               >
                 {link.label}
               </a>
@@ -406,11 +408,27 @@ export const App: React.FC = () => {
                 );
               })}
             </div>
+          </div>
+        </section>
 
-            {/* Morning & Evening Sessions */}
-            <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+        {/* 3B. SESSIONS & CLASS TIMINGS */}
+        <section id="sessions" className="scroll-mt-20 py-12 sm:py-14 lg:py-16 bg-[var(--md-surface)]/45">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl">
+              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--md-primary)]">
+                Flexible Class Timings
+              </p>
+              <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                Choose a time that fits your day
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-[var(--md-on-surface-muted)] sm:text-base">
+                Pick Morning, Evening, or both — students can join the batch that matches their school schedule.
+              </p>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
               <div
-                className="rounded-[28px] border p-6 sm:p-7"
+                className="rounded-[28px] border p-7"
                 style={{
                   backgroundColor: 'var(--md-butter-container)',
                   borderColor: 'var(--md-butter-border)',
@@ -418,10 +436,10 @@ export const App: React.FC = () => {
               >
                 <div className="flex items-center gap-3">
                   <div
-                    className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--md-surface)]"
+                    className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--md-surface)]"
                     style={{ color: 'var(--md-on-butter-container)' }}
                   >
-                    <Sun className="h-5 w-5" />
+                    <Sun className="h-6 w-6" />
                   </div>
                   <div>
                     <p
@@ -430,18 +448,18 @@ export const App: React.FC = () => {
                     >
                       AM Slot
                     </p>
-                    <h3 className="text-lg font-extrabold text-[var(--md-on-surface)]">
+                    <h3 className="text-xl font-extrabold text-[var(--md-on-surface)]">
                       Morning Session
                     </h3>
                   </div>
                 </div>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--md-on-surface-variant)]">
+                <p className="mt-4 text-sm leading-relaxed text-[var(--md-on-surface-variant)]">
                   Fresh morning classes before school hours, with instant arrival alerts and timely schedule updates.
                 </p>
               </div>
 
               <div
-                className="rounded-[28px] border p-6 sm:p-7"
+                className="rounded-[28px] border p-7"
                 style={{
                   backgroundColor: 'var(--md-primary-container)',
                   borderColor: 'var(--md-outline-variant)',
@@ -449,10 +467,10 @@ export const App: React.FC = () => {
               >
                 <div className="flex items-center gap-3">
                   <div
-                    className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--md-surface)]"
+                    className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--md-surface)]"
                     style={{ color: 'var(--md-primary)' }}
                   >
-                    <Moon className="h-5 w-5" />
+                    <Moon className="h-6 w-6" />
                   </div>
                   <div>
                     <p
@@ -461,12 +479,12 @@ export const App: React.FC = () => {
                     >
                       PM Slot
                     </p>
-                    <h3 className="text-lg font-extrabold text-[var(--md-on-surface)]">
+                    <h3 className="text-xl font-extrabold text-[var(--md-on-surface)]">
                       Evening Session
                     </h3>
                   </div>
                 </div>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--md-on-surface-variant)]">
+                <p className="mt-4 text-sm leading-relaxed text-[var(--md-on-surface-variant)]">
                   Guided after-school classes for homework help, revision, and unit tests — with live updates for parents.
                 </p>
               </div>
@@ -475,7 +493,7 @@ export const App: React.FC = () => {
         </section>
 
         {/* 4. ABOUT THE APP + QR CODE TO DOWNLOAD */}
-        <section id="app" className="scroll-mt-20 py-12 sm:py-14 lg:py-16 bg-[var(--md-surface)]/45">
+        <section id="app" className="scroll-mt-20 py-12 sm:py-14 lg:py-16">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="m3-card overflow-hidden p-7 sm:p-10">
               <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
@@ -574,7 +592,7 @@ export const App: React.FC = () => {
         </section>
 
         {/* 5. HOW TO LOGIN (WITH APP SCREENSHOTS) */}
-        <section id="how-to-login" className="scroll-mt-20 py-12 sm:py-14 lg:py-16">
+        <section id="how-to-login" className="scroll-mt-20 py-12 sm:py-14 lg:py-16 bg-[var(--md-surface)]/45">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
               <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--md-primary)]">
@@ -595,7 +613,7 @@ export const App: React.FC = () => {
         </section>
 
         {/* 6. INTERACTIVE LIVE PREVIEW */}
-        <section id="live-preview" className="scroll-mt-20 py-12 sm:py-14 lg:py-16 bg-[var(--md-surface)]/45">
+        <section id="live-preview" className="scroll-mt-20 py-12 sm:py-14 lg:py-16">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
               <div className="lg:col-span-6">
@@ -677,7 +695,7 @@ export const App: React.FC = () => {
         </section>
 
         {/* 7. FAQ */}
-        <section id="faq" className="scroll-mt-20 py-12 sm:py-14 lg:py-16">
+        <section id="faq" className="scroll-mt-20 py-12 sm:py-14 lg:py-16 bg-[var(--md-surface)]/45">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <div className="text-center">
               <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--md-primary)]">
@@ -718,7 +736,7 @@ export const App: React.FC = () => {
         </section>
 
         {/* 8. CONTACT & LOCATION */}
-        <section id="contact" className="scroll-mt-20 py-12 sm:py-14 lg:py-16 bg-[var(--md-surface)]/45">
+        <section id="contact" className="scroll-mt-20 py-12 sm:py-14 lg:py-16">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--md-primary)]">
@@ -868,12 +886,15 @@ export const App: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-5 text-xs font-semibold text-[var(--md-on-surface-muted)]">
-            <a href="#about" className="hover:text-[var(--md-on-surface)] transition">Why Us</a>
-            <a href="#programs" className="hover:text-[var(--md-on-surface)] transition">Programs</a>
-            <a href="#app" className="hover:text-[var(--md-on-surface)] transition">Download App</a>
-            <a href="#how-to-login" className="hover:text-[var(--md-on-surface)] transition">How to Login</a>
-            <a href="#faq" className="hover:text-[var(--md-on-surface)] transition">FAQ</a>
-            <a href="#contact" className="hover:text-[var(--md-on-surface)] transition">Contact</a>
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="hover:text-[var(--md-on-surface)] transition"
+              >
+                {link.label}
+              </a>
+            ))}
           </div>
         </div>
       </footer>
