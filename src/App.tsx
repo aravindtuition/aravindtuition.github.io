@@ -809,18 +809,59 @@ export const App: React.FC = () => {
                         <ExternalLink className="h-4 w-4 shrink-0 text-[var(--md-on-surface-muted)]" />
                       </a>
                     ) : null}
+                    {SITE.mapsQuery ? (
+                      <a
+                        href={navHref}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex items-start gap-3.5 rounded-2xl border border-[var(--md-outline)] bg-[var(--md-surface-container)] p-3.5 transition hover:border-[var(--md-primary)]"
+                      >
+                        <div
+                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border"
+                          style={{
+                            backgroundColor: 'var(--md-butter-container)',
+                            color: 'var(--md-on-butter-container)',
+                            borderColor: 'var(--md-butter-border)',
+                          }}
+                        >
+                          <MapPin className="h-4 w-4" />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--md-on-surface-muted)]">
+                            Location
+                          </p>
+                          <p className="mt-0.5 text-xs font-bold leading-relaxed text-[var(--md-on-surface)]">
+                            {SITE.locationText}
+                          </p>
+                        </div>
+                        <Navigation className="mt-1 h-4 w-4 shrink-0 text-[var(--md-primary)]" />
+                      </a>
+                    ) : null}
                   </div>
                 </div>
 
-                {SITE.contactEmail ? (
-                  <a
-                    href={`mailto:${SITE.contactEmail}`}
-                    className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--md-primary)] px-5 py-3 text-sm font-bold text-[var(--md-on-primary)] shadow-md hover:opacity-95 active:scale-[0.98] transition"
-                  >
-                    <Mail className="h-4 w-4" />
-                    Send Email
-                  </a>
-                ) : null}
+                <div className="mt-6 flex flex-wrap gap-2.5">
+                  {SITE.contactEmail ? (
+                    <a
+                      href={`mailto:${SITE.contactEmail}`}
+                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[var(--md-primary)] px-5 py-3 text-sm font-bold text-[var(--md-on-primary)] shadow-md hover:opacity-95 active:scale-[0.98] transition"
+                    >
+                      <Mail className="h-4 w-4" />
+                      Send Email
+                    </a>
+                  ) : null}
+                  {navHref ? (
+                    <a
+                      href={navHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[var(--md-outline-variant)] bg-[var(--md-surface-container)] px-5 py-3 text-sm font-bold text-[var(--md-on-surface)] hover:border-[var(--md-primary)] transition"
+                    >
+                      <Navigation className="h-4 w-4 text-[var(--md-primary)]" />
+                      Directions
+                    </a>
+                  ) : null}
+                </div>
               </div>
 
               <div className="m3-card relative overflow-hidden p-2 lg:col-span-7 min-h-[300px] sm:min-h-[340px]">

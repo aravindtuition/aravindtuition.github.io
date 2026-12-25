@@ -22,8 +22,8 @@ export const SITE = {
    * - mapsUrl:   Optional exact Google Maps share/directions link
    */
   locationTitle: 'Aravind Tuition Center',
-  locationText: 'Visit us during Morning or Evening class hours for admissions and questions.',
-  mapsQuery: '',
+  locationText: '5574+R2G, Pothur Main Rd, Lakshmipuram, Vijayanallur, Pothur, Chennai, Tamil Nadu 600062',
+  mapsQuery: '5574+R2G, Pothur Main Rd, Lakshmipuram, Vijayanallur, Pothur, Chennai, Tamil Nadu 600062',
   mapsUrl: '',
 
   portalAppNote:
