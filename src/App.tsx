@@ -169,9 +169,11 @@ export const App: React.FC = () => {
     (hasMapQuery
       ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.mapsQuery.trim())}`
       : '');
-  const embedSrc = hasMapQuery
-    ? `https://maps.google.com/maps?q=${encodeURIComponent(SITE.mapsQuery.trim())}&z=16&output=embed`
-    : '';
+  const embedSrc =
+    SITE.mapsEmbedUrl.trim() ||
+    (hasMapQuery
+      ? `https://maps.google.com/maps?q=${encodeURIComponent(SITE.mapsQuery.trim())}&z=16&output=embed`
+      : '');
 
   return (
     <div className="min-h-screen bg-[var(--md-bg)] text-[var(--md-on-surface)] overflow-x-hidden">
@@ -872,7 +874,7 @@ export const App: React.FC = () => {
                       src={embedSrc}
                       className="h-full min-h-[300px] w-full border-0"
                       loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
+                      referrerPolicy="strict-origin-when-cross-origin"
                       allowFullScreen
                     />
                     {navHref ? (
