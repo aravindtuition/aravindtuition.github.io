@@ -18,7 +18,6 @@ import {
   Moon,
   Navigation,
   Phone,
-  QrCode,
   Receipt,
   Smartphone,
   Sun,
@@ -561,30 +560,26 @@ export const App: React.FC = () => {
                 {/* Right: QR Code Card */}
                 <div className="flex justify-center lg:col-span-5">
                   <div className="w-full max-w-[280px] rounded-[28px] border border-[var(--md-outline-variant)] bg-[var(--md-surface-container)] p-6 text-center">
-                    <div className="mx-auto flex h-48 w-48 items-center justify-center rounded-2xl bg-white p-3 shadow-md">
+                    <div className="mx-auto flex h-48 w-48 items-center justify-center overflow-hidden rounded-2xl bg-white p-2 shadow-md">
                       {hasAppLink ? (
                         <QRCodeSVG
                           value={SITE.appDownloadUrl}
-                          size={168}
+                          size={172}
                           level="M"
                           fgColor="#1A1B23"
                           bgColor="#FFFFFF"
                         />
                       ) : (
-                        <div className="flex flex-col items-center justify-center text-center text-[#1A1B23]">
-                          <QrCode className="h-16 w-16 text-[#5E4ED8]" />
-                          <p className="mt-2 text-[11px] font-extrabold">QR Coming Soon</p>
-                          <p className="mt-0.5 text-[9.5px] font-medium text-[#66697B]">
-                            Ask us for the app link
-                          </p>
-                        </div>
+                        <img
+                          src="/app-qr.jpg"
+                          alt="Scan to download ATC Portal app"
+                          className="h-full w-full object-contain"
+                        />
                       )}
                     </div>
                     <p className="mt-4 text-sm font-extrabold">Scan to Download</p>
                     <p className="mt-1 text-xs text-[var(--md-on-surface-muted)]">
-                      {hasAppLink
-                        ? 'Scan with your phone camera to install ATC Portal.'
-                        : 'The download QR code will appear here soon.'}
+                      Scan with your phone camera to install ATC Portal.
                     </p>
                   </div>
                 </div>
